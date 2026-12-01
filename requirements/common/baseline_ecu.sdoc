@@ -1724,7 +1724,7 @@ CRITICALITY: >>>
 High
 <<<
 STATEMENT: >>>
-The OEM shall utilize a boot verification process implemented such that boot verification key material is prevented from tampering and disclosure.
+The OEM shall utilize a boot verification process implemented such that boot verification key material is protected from tampering and disclosure.
 <<<
 COMMENT: >>>
 Secure boot underpins the access control which protects the vehicle networks
@@ -2485,5 +2485,4 @@ RELATIONS:
   ROLE: Refines
 
 [[/SECTION]]
-
 
