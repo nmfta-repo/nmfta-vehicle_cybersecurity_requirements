@@ -139,7 +139,7 @@ Internal Gateway:
     * Network Segmentation Gateway
 
 Internal Potential Pivot (*IPP*):
-    A device that does not perform gateway functions in normal operation but could be an Internal Gateway if controlled by an attacker.
+    A device with no UND connections and at least two TND connections that does not perform gateway functions in normal operation but could be an Internal Gateway if controlled by an attacker.
 
 Untrustworthy Gateway:
     A device that performs gateway functions between two or more UNDs.
