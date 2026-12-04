@@ -639,11 +639,10 @@ RELATIONS:
   VALUE: SCP-100
   ROLE: Refines
 
-[[/SECTION]]
-
-
-[[SECTION]]
-TITLE: General Telematics System Security Requirements Applicability
+[TEXT]
+STATEMENT: >>>
+The following general system requirements also apply to Class 0 telematics systems.
+<<<
 
 [REQUIREMENT]
 UID: C0-AA-010
