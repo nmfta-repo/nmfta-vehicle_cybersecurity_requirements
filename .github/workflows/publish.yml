@@ -35,6 +35,9 @@ jobs:
       - name: Run category refactor tests
         run: python -m unittest discover -s tests -p 'test_category_refactor.py' -v
 
+      - name: Verify generated requirement allocation matrix
+        run: python scripts/generate_allocation_matrix.py . --check
+
       - name: Run strictdoc exports (HTML, ReqIF)
         run: |
           mkdir -p docs/

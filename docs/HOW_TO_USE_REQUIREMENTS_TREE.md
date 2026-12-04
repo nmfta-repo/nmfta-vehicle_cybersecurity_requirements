@@ -182,7 +182,22 @@ pip install --upgrade pip
 pip install strictdoc xlsxwriter
 ```
 
-### Step 2: Build Documentation (HTML & ReqIF)
+### Step 2: Regenerate the Allocation Matrix
+
+```bash
+python scripts/generate_allocation_matrix.py .
+```
+
+The generator reads the StrictDoc traceability graph and writes
+`docs/allocation_matrix.sdoc`. Because that document is listed in
+`strictdoc_config.py`, it appears under **docs/** in the interactive project
+landing tree and is exported with the rest of the requirements.
+
+Use `python scripts/generate_allocation_matrix.py . --check` to verify that
+the committed matrix matches the current allocation graph. This check runs in
+the publishing workflow before the HTML export.
+
+### Step 3: Build Documentation (HTML & ReqIF)
 
 On Linux/macOS:
 ```bash
@@ -197,7 +212,7 @@ strictdoc export . --formats="html,reqif-sdoc" --output-dir docs/
 - HTML documentation will be generated in `docs/html/index.html`.
 - ReqIF interchange format will be generated in `docs/reqif/output.reqif`.
 
-### Step 3: Generate Supplier Questionnaires
+### Step 4: Generate Supplier Questionnaires
 
 ```bash
 python scripts/export_questionnaires.py . --output-dir docs/html/
@@ -210,7 +225,7 @@ python scripts/export_questionnaires.py . --output-dir docs/html/
     - `CLOUD - Cloud/Back-end` (cloud hosting, server APIs, and fleet management portals)
     - `MOBILE - PC Software` (driver interfaces, cab displays, and PC-based OEM diagnostic software)
 
-### Step 4: Validate Cascaded Requirements & Text Fidelity
+### Step 5: Validate Cascaded Requirements & Text Fidelity
 
 To verify that the cascaded requirement statements, criticalities, and verification criteria match reference baselines, run the validator script:
 
