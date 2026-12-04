@@ -146,6 +146,11 @@ test('publish workflows deploy previews while preserving the main site', () => {
   );
   assert.match(publish, /previews\/pr-\$PULL_NUMBER/);
   assert.match(publish, /! -name previews/);
+  assert.match(
+    publish,
+    /git -C \.gh-pages add -A -- "previews\/pr-\$PULL_NUMBER"/,
+  );
+  assert.doesNotMatch(publish, /git -C \.gh-pages add -A "\$target"/);
   assert.match(trusted, /actions\/download-artifact@v4/);
   assert.match(trusted, /previews\/pr-\$pull_number/);
   assert.equal(
