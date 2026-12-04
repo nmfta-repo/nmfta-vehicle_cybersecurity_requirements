@@ -510,3 +510,73 @@ RELATIONS:
 - TYPE: Parent
   VALUE: SII-200
   ROLE: Refines
+
+[REQUIREMENT]
+UID: MOBILE-AA-010
+STATEMENT: >>>
+This MOBILE / PC Software category must satisfy requirement AA-010
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: AA-010
+  ROLE: Refines
+
+[REQUIREMENT]
+UID: MOBILE-AC-020
+STATEMENT: >>>
+This MOBILE / PC Software category must satisfy requirement AC-020
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: AC-020
+  ROLE: Refines
+
+[REQUIREMENT]
+UID: MOBILE-CM-010
+STATEMENT: >>>
+This MOBILE / PC Software category must satisfy requirement CM-010
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: CM-010
+  ROLE: Refines
+
+[REQUIREMENT]
+UID: MOBILE-SCP-093
+STATEMENT: >>>
+This MOBILE / PC Software category must satisfy requirement SCP-093
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SCP-093
+  ROLE: Refines
+
+[REQUIREMENT]
+UID: MOBILE-SCP-092
+STATEMENT: >>>
+This MOBILE / PC Software category must satisfy requirement SCP-092
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SCP-092
+  ROLE: Refines
+
+[REQUIREMENT]
+UID: MOBILE-SCP-100
+STATEMENT: >>>
+This MOBILE / PC Software category must satisfy requirement SCP-100
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SCP-100
+  ROLE: Refines
+
+[REQUIREMENT]
+UID: MOBILE-SII-100
+STATEMENT: >>>
+This MOBILE / PC Software category must satisfy requirement SII-100
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SII-100
+  ROLE: Refines
