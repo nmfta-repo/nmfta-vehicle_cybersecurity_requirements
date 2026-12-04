@@ -912,11 +912,10 @@ RELATIONS:
   VALUE: SPL-010
   ROLE: Refines
 
-[[/SECTION]]
-
-
-[[SECTION]]
-TITLE: Boundary Potential Pivot Security Controls Applicability
+[TEXT]
+STATEMENT: >>>
+The following Boundary Potential Pivot requirements also apply to Class 3 devices.
+<<<
 
 [REQUIREMENT]
 UID: C3-NGW-S-001
