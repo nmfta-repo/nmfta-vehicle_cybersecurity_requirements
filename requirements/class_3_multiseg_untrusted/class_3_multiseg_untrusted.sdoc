@@ -505,6 +505,18 @@ RELATIONS:
   ROLE: Refines
 
 [REQUIREMENT]
+UID: C3-SCP-093
+STATUS: Draft
+TAGS: NEEDS_WORKING_GROUP_REVIEW
+STATEMENT: >>>
+Class 3 devices SHALL satisfy baseline requirement SCP-093.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SCP-093
+  ROLE: Refines
+
+[REQUIREMENT]
 UID: C3-SCP-092
 STATUS: Draft
 TAGS: NEEDS_WORKING_GROUP_REVIEW
@@ -898,6 +910,62 @@ Class 3 devices SHALL satisfy baseline requirement SPL-010.
 RELATIONS:
 - TYPE: Parent
   VALUE: SPL-010
+  ROLE: Refines
+
+[[/SECTION]]
+
+
+[[SECTION]]
+TITLE: Boundary Potential Pivot Security Controls Applicability
+
+[REQUIREMENT]
+UID: C3-NGW-S-001
+STATEMENT: >>>
+Class 3 devices that could perform Boundary Gateway behaviors if controlled by an attacker SHALL satisfy requirement NGW-S-001.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: NGW-S-001
+  ROLE: Refines
+
+[REQUIREMENT]
+UID: C3-NGW-S-002
+STATEMENT: >>>
+Class 3 devices that could perform Boundary Gateway behaviors if controlled by an attacker SHALL satisfy requirement NGW-S-002.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: NGW-S-002
+  ROLE: Refines
+
+[REQUIREMENT]
+UID: C3-NGW-S-003
+STATEMENT: >>>
+Class 3 devices that could perform Boundary Gateway behaviors if controlled by an attacker SHALL satisfy requirement NGW-S-003.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: NGW-S-003
+  ROLE: Refines
+
+[REQUIREMENT]
+UID: C3-NGW-S-004
+STATEMENT: >>>
+Class 3 devices that could perform Boundary Gateway behaviors if controlled by an attacker SHALL satisfy requirement NGW-S-004.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: NGW-S-004
+  ROLE: Refines
+
+[REQUIREMENT]
+UID: C3-NGW-S-005
+STATEMENT: >>>
+Class 3 devices that could perform Boundary Gateway behaviors if controlled by an attacker SHALL satisfy requirement NGW-S-005.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: NGW-S-005
   ROLE: Refines
 
 [[/SECTION]]
