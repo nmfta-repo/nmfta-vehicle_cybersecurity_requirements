@@ -7,7 +7,7 @@ def create_config() -> ProjectConfig:
         include_doc_paths=[
             "requirements/shared/grammar.sgra",
             "docs/overview.sdoc",
-            "docs/allocation_matrix.sdoc",
+            "docs/requirement_allocation_matrix.sdoc",
             "requirements/all_common/baseline_ecu.sdoc",
             "requirements/all_common/vehicle_gateway_controls.sdoc",
             "requirements/class_0_telematics/class_0_telematics.sdoc",

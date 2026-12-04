@@ -189,7 +189,7 @@ python scripts/generate_allocation_matrix.py .
 ```
 
 The generator reads the StrictDoc traceability graph and writes
-`docs/allocation_matrix.sdoc`. Because that document is listed in
+`docs/requirement_allocation_matrix.sdoc`. Because that document is listed in
 `strictdoc_config.py`, it appears under **docs/** in the interactive project
 landing tree and is exported with the rest of the requirements.
 

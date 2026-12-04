@@ -344,7 +344,7 @@ def parse_args(argv: Iterable[str] | None = None) -> argparse.Namespace:
     parser.add_argument("root", nargs="?", default=".", help="Repository root.")
     parser.add_argument(
         "--output",
-        default="docs/allocation_matrix.sdoc",
+        default="docs/requirement_allocation_matrix.sdoc",
         help="Output path relative to the repository root.",
     )
     parser.add_argument(
