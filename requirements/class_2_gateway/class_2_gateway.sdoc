@@ -488,18 +488,6 @@ RELATIONS:
   ROLE: Refines
 
 [REQUIREMENT]
-UID: C2-SCP-090
-STATUS: Draft
-TAGS: NEEDS_WORKING_GROUP_REVIEW
-STATEMENT: >>>
-Class 2 devices SHALL satisfy baseline requirement SCP-090.
-<<<
-RELATIONS:
-- TYPE: Parent
-  VALUE: SCP-090
-  ROLE: Refines
-
-[REQUIREMENT]
 UID: C2-SCP-091
 STATUS: Draft
 TAGS: NEEDS_WORKING_GROUP_REVIEW
@@ -915,7 +903,7 @@ TITLE: Gateway Security Controls Applicability
 [REQUIREMENT]
 UID: C2-AGW-S-000
 STATEMENT: >>>
-Class 2 gateway devices SHALL satisfy requirement AGW-S-000.
+Class 2 devices that perform Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement AGW-S-000.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -925,7 +913,7 @@ RELATIONS:
 [REQUIREMENT]
 UID: C2-AGW-S-001
 STATEMENT: >>>
-Class 2 gateway devices SHALL satisfy requirement AGW-S-001.
+Class 2 devices that perform Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement AGW-S-001.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -935,7 +923,7 @@ RELATIONS:
 [REQUIREMENT]
 UID: C2-AGW-S-002
 STATEMENT: >>>
-Class 2 gateway devices SHALL satisfy requirement AGW-S-002.
+Class 2 devices that perform Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement AGW-S-002.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -945,7 +933,7 @@ RELATIONS:
 [REQUIREMENT]
 UID: C2-AGW-S-003
 STATEMENT: >>>
-Class 2 gateway devices SHALL satisfy requirement AGW-S-003.
+Class 2 devices that perform Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement AGW-S-003.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -955,7 +943,7 @@ RELATIONS:
 [REQUIREMENT]
 UID: C2-AGW-S-004
 STATEMENT: >>>
-Class 2 gateway devices SHALL satisfy requirement AGW-S-004.
+Class 2 devices that perform Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement AGW-S-004.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -965,7 +953,7 @@ RELATIONS:
 [REQUIREMENT]
 UID: C2-AGW-S-005
 STATEMENT: >>>
-Class 2 gateway devices SHALL satisfy requirement AGW-S-005.
+Class 2 devices that perform Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement AGW-S-005.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -975,7 +963,7 @@ RELATIONS:
 [REQUIREMENT]
 UID: C2-AGW-S-006
 STATEMENT: >>>
-Class 2 gateway devices SHALL satisfy requirement AGW-S-006.
+Class 2 devices that perform Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement AGW-S-006.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -985,7 +973,7 @@ RELATIONS:
 [REQUIREMENT]
 UID: C2-AGW-S-007
 STATEMENT: >>>
-Class 2 gateway devices SHALL satisfy requirement AGW-S-007.
+Class 2 devices that perform Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement AGW-S-007.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -995,7 +983,7 @@ RELATIONS:
 [REQUIREMENT]
 UID: C2-AGW-S-008
 STATEMENT: >>>
-Class 2 gateway devices SHALL satisfy requirement AGW-S-008.
+Class 2 devices that perform Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement AGW-S-008.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -1005,7 +993,7 @@ RELATIONS:
 [REQUIREMENT]
 UID: C2-AGW-S-009
 STATEMENT: >>>
-Class 2 gateway devices SHALL satisfy requirement AGW-S-009.
+Class 2 devices that perform Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement AGW-S-009.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -1015,7 +1003,7 @@ RELATIONS:
 [REQUIREMENT]
 UID: C2-AGW-S-010
 STATEMENT: >>>
-Class 2 gateway devices SHALL satisfy requirement AGW-S-010.
+Class 2 devices that perform Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement AGW-S-010.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -1025,7 +1013,7 @@ RELATIONS:
 [REQUIREMENT]
 UID: C2-AGW-S-011
 STATEMENT: >>>
-Class 2 gateway devices SHALL satisfy requirement AGW-S-011.
+Class 2 devices that perform Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement AGW-S-011.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -1035,7 +1023,7 @@ RELATIONS:
 [REQUIREMENT]
 UID: C2-CGW-S-001
 STATEMENT: >>>
-Class 2 gateway devices SHALL satisfy requirement CGW-S-001.
+Class 2 devices that perform CAN Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement CGW-S-001.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -1045,7 +1033,7 @@ RELATIONS:
 [REQUIREMENT]
 UID: C2-CGW-S-005a
 STATEMENT: >>>
-Class 2 gateway devices SHALL satisfy requirement CGW-S-005a.
+Class 2 devices that perform CAN Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement CGW-S-005a.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -1055,7 +1043,7 @@ RELATIONS:
 [REQUIREMENT]
 UID: C2-CGW-S-005b
 STATEMENT: >>>
-Class 2 gateway devices SHALL satisfy requirement CGW-S-005b.
+Class 2 devices that perform CAN Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement CGW-S-005b.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -1065,7 +1053,7 @@ RELATIONS:
 [REQUIREMENT]
 UID: C2-CGW-S-005c
 STATEMENT: >>>
-Class 2 gateway devices SHALL satisfy requirement CGW-S-005c.
+Class 2 devices that perform CAN Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement CGW-S-005c.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -1075,7 +1063,7 @@ RELATIONS:
 [REQUIREMENT]
 UID: C2-CGW-S-005d
 STATEMENT: >>>
-Class 2 gateway devices SHALL satisfy requirement CGW-S-005d.
+Class 2 devices that perform CAN Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement CGW-S-005d.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -1085,7 +1073,7 @@ RELATIONS:
 [REQUIREMENT]
 UID: C2-CGW-S-005e
 STATEMENT: >>>
-Class 2 gateway devices SHALL satisfy requirement CGW-S-005e.
+Class 2 devices that perform CAN Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement CGW-S-005e.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -1095,7 +1083,7 @@ RELATIONS:
 [REQUIREMENT]
 UID: C2-CGW-S-006
 STATEMENT: >>>
-Class 2 gateway devices SHALL satisfy requirement CGW-S-006.
+Class 2 devices that perform CAN Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement CGW-S-006.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -1105,7 +1093,7 @@ RELATIONS:
 [REQUIREMENT]
 UID: C2-CGW-S-007
 STATEMENT: >>>
-Class 2 gateway devices SHALL satisfy requirement CGW-S-007.
+Class 2 devices that perform CAN Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement CGW-S-007.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -1115,7 +1103,7 @@ RELATIONS:
 [REQUIREMENT]
 UID: C2-CGW-S-008a
 STATEMENT: >>>
-Class 2 gateway devices SHALL satisfy requirement CGW-S-008a.
+Class 2 devices that perform CAN Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement CGW-S-008a.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -1125,7 +1113,7 @@ RELATIONS:
 [REQUIREMENT]
 UID: C2-CGW-S-008b
 STATEMENT: >>>
-Class 2 gateway devices SHALL satisfy requirement CGW-S-008b.
+Class 2 devices that perform CAN Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement CGW-S-008b.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -1135,7 +1123,7 @@ RELATIONS:
 [REQUIREMENT]
 UID: C2-CGW-S-008c
 STATEMENT: >>>
-Class 2 gateway devices SHALL satisfy requirement CGW-S-008c.
+Class 2 devices that perform CAN Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement CGW-S-008c.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -1145,7 +1133,7 @@ RELATIONS:
 [REQUIREMENT]
 UID: C2-CGW-S-008d
 STATEMENT: >>>
-Class 2 gateway devices SHALL satisfy requirement CGW-S-008d.
+Class 2 devices that perform CAN Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement CGW-S-008d.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -1155,7 +1143,7 @@ RELATIONS:
 [REQUIREMENT]
 UID: C2-CGW-S-008e
 STATEMENT: >>>
-Class 2 gateway devices SHALL satisfy requirement CGW-S-008e.
+Class 2 devices that perform CAN Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement CGW-S-008e.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -1165,7 +1153,7 @@ RELATIONS:
 [REQUIREMENT]
 UID: C2-CGW-S-013
 STATEMENT: >>>
-Class 2 gateway devices SHALL satisfy requirement CGW-S-013.
+Class 2 devices that perform CAN Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement CGW-S-013.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -1175,7 +1163,7 @@ RELATIONS:
 [REQUIREMENT]
 UID: C2-J1939GW-S-039
 STATEMENT: >>>
-Class 2 gateway devices SHALL satisfy requirement J1939GW-S-039.
+Class 2 devices that perform J1939 Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement J1939GW-S-039.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -1185,7 +1173,7 @@ RELATIONS:
 [REQUIREMENT]
 UID: C2-J1939GW-S-029
 STATEMENT: >>>
-Class 2 gateway devices SHALL satisfy requirement J1939GW-S-029.
+Class 2 devices that perform J1939 Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement J1939GW-S-029.
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -1195,61 +1183,11 @@ RELATIONS:
 [REQUIREMENT]
 UID: C2-J1939GW-S-089
 STATEMENT: >>>
-Class 2 gateway devices SHALL satisfy requirement J1939GW-S-089.
+Class 2 devices that perform J1939 Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement J1939GW-S-089.
 <<<
 RELATIONS:
 - TYPE: Parent
   VALUE: J1939GW-S-089
-  ROLE: Refines
-
-[REQUIREMENT]
-UID: C2-NGW-S-001
-STATEMENT: >>>
-Class 2 gateway devices SHALL satisfy requirement NGW-S-001.
-<<<
-RELATIONS:
-- TYPE: Parent
-  VALUE: NGW-S-001
-  ROLE: Refines
-
-[REQUIREMENT]
-UID: C2-NGW-S-002
-STATEMENT: >>>
-Class 2 gateway devices SHALL satisfy requirement NGW-S-002.
-<<<
-RELATIONS:
-- TYPE: Parent
-  VALUE: NGW-S-002
-  ROLE: Refines
-
-[REQUIREMENT]
-UID: C2-NGW-S-003
-STATEMENT: >>>
-Class 2 gateway devices SHALL satisfy requirement NGW-S-003.
-<<<
-RELATIONS:
-- TYPE: Parent
-  VALUE: NGW-S-003
-  ROLE: Refines
-
-[REQUIREMENT]
-UID: C2-NGW-S-004
-STATEMENT: >>>
-Class 2 gateway devices SHALL satisfy requirement NGW-S-004.
-<<<
-RELATIONS:
-- TYPE: Parent
-  VALUE: NGW-S-004
-  ROLE: Refines
-
-[REQUIREMENT]
-UID: C2-NGW-S-005
-STATEMENT: >>>
-Class 2 gateway devices SHALL satisfy requirement NGW-S-005.
-<<<
-RELATIONS:
-- TYPE: Parent
-  VALUE: NGW-S-005
   ROLE: Refines
 
 [[/SECTION]]
