@@ -26,14 +26,24 @@ SOURCE_PATHS = (
     "requirements/all_common/vehicle_gateway_controls.sdoc",
 )
 CLASS_LABELS = (
-    ("C0", "Telematics"),
-    ("C1", "Multi-Segment with Wireless"),
-    ("C2", "Vehicle Gateway"),
-    ("C3", "Multi-Segment with Untrusted Wired Connection"),
-    ("C4", "Multi-Segment"),
-    ("C5", "Single-Segment High Risk"),
-    ("C6", "Single-Segment Medium Risk"),
-    ("C7", "Single-Segment Low Risk"),
+    ("C0", "Telematics", "requirements/class_0_"),
+    ("C1", "Multi-Segment with Wireless", "requirements/class_1_"),
+    ("C2", "Vehicle Gateway", "requirements/class_2_"),
+    (
+        "C3",
+        "Multi-Segment with Untrusted Wired Connection",
+        "requirements/class_3_",
+    ),
+    ("C4", "Multi-Segment", "requirements/class_4_"),
+    ("C5", "Single-Segment High Risk", "requirements/class_5_"),
+    ("C6", "Single-Segment Medium Risk", "requirements/class_6_"),
+    ("C7", "Single-Segment Low Risk", "requirements/class_7_"),
+    ("CLOUD", "Cloud Service", "requirements/cloud/cloud.sdoc"),
+    (
+        "MOBILE",
+        "MOBILE / PC Software",
+        "requirements/mobile/mobile_app.sdoc",
+    ),
 )
 CRITICALITY_CLASSES = {
     "High": "high",
@@ -139,19 +149,22 @@ def render_matrix(root: Path, output_path: Path) -> str:
             f"{len(abstract_nodes)} nodes and {len(abstract_uids)} unique UIDs."
         )
 
-    allocations: dict[str, set[str]] = {cls: set() for cls, _ in CLASS_LABELS}
-    for class_number, _ in enumerate(CLASS_LABELS):
-        prefix = f"requirements/class_{class_number}_"
+    allocations: dict[str, set[str]] = {
+        class_id: set() for class_id, _, _ in CLASS_LABELS
+    }
+    for class_id, _, source_match in CLASS_LABELS:
         class_sources = sorted(
-            source for source in nodes_by_source if source.startswith(prefix)
+            source
+            for source in nodes_by_source
+            if source == source_match or source.startswith(source_match)
         )
         if len(class_sources) != 1:
             raise ValueError(
-                f"Expected one StrictDoc source for Class {class_number}, "
+                f"Expected one StrictDoc source for {class_id}, "
                 f"found {class_sources}."
             )
         for node in nodes_by_source[class_sources[0]]:
-            allocations[f"C{class_number}"].update(
+            allocations[class_id].update(
                 ancestor_uids(index, node) & abstract_uids
             )
 
@@ -177,7 +190,7 @@ def render_matrix(root: Path, output_path: Path) -> str:
                 "  </th>",
             ]
         )
-        for class_id, _ in CLASS_LABELS:
+        for class_id, _, _ in CLASS_LABELS:
             if uid in allocations[class_id]:
                 rows.extend(
                     [
@@ -195,7 +208,7 @@ def render_matrix(root: Path, output_path: Path) -> str:
             '        <th scope="col">'
             f'<span title="{html.escape(label)}">{class_id}</span></th>'
         )
-        for class_id, label in CLASS_LABELS
+        for class_id, label, _ in CLASS_LABELS
     )
     body = "\n".join(f"         {line}" for line in rows)
     return f"""[DOCUMENT]
@@ -300,10 +313,10 @@ STATEMENT: >>>
    <div class="vcr-matrix-intro">
      <p>
        This generated matrix shows the current allocation of all 117 abstract
-       requirements to Classes 0 through 7. A blank cell means that the
-       requirement is not allocated to that class. A circle means that it is
-       allocated and its letter identifies the abstract requirement's
-       criticality.
+       requirements to Classes 0 through 7 and the concrete CLOUD and MOBILE
+       terminal classes. A blank cell means that the requirement is not
+       allocated to that terminal class. A circle means that it is allocated
+       and its letter identifies the abstract requirement's criticality.
      </p>
      <div class="vcr-matrix-legend"
           aria-label="Criticality legend">
@@ -378,7 +391,7 @@ def main(argv: Iterable[str] | None = None) -> int:
             return 1
         print(
             f"Verified {output.relative_to(root)} contains 117 requirements and "
-            "8 class columns."
+            "10 concrete class columns."
         )
         return 0
 
