@@ -1,0 +1,51 @@
+name: Remove closed PR HTML preview
+
+on:
+  pull_request_target:
+    types: [closed]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gh-pages-content
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout GitHub Pages
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+
+      - name: Remove closed PR preview
+        env:
+          PULL_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          case "$PULL_NUMBER" in
+            ''|*[!0-9]*) echo "Invalid pull request number" >&2; exit 1;;
+          esac
+          target="previews/pr-$PULL_NUMBER"
+          if [[ ! -e "$target" ]]; then
+            exit 0
+          fi
+          rm -rf -- "$target"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A "$target"
+          git commit -m "Remove HTML preview for PR $PULL_NUMBER"
+
+          pushed=0
+          for attempt in 1 2 3; do
+            git pull --rebase origin gh-pages
+            if git push origin gh-pages; then
+              pushed=1
+              break
+            fi
+            sleep "$attempt"
+          done
+          test "$pushed" -eq 1

@@ -1,4 +1,4 @@
-name: Link PR HTML artifact
+name: Publish PR HTML preview
 
 on:
   workflow_run:
@@ -7,53 +7,98 @@ on:
 
 permissions:
   actions: read
+  contents: write
   pull-requests: write
 
+concurrency:
+  group: gh-pages-content
+  cancel-in-progress: false
+
 jobs:
-  comment:
+  preview:
     if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
-      - name: Link HTML artifact on matching pull requests
+      - name: Checkout trusted preview tooling
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+
+      - name: Resolve matching pull requests and artifact
+        id: resolve
         uses: actions/github-script@v7
         with:
           script: |
-            const run = context.payload.workflow_run;
-            const { owner, repo } = context.repo;
-            const pulls = await github.paginate(github.rest.repos.listPullRequestsAssociatedWithCommit, {
-              owner, repo, commit_sha: run.head_sha, per_page: 100
+            const { resolveWorkflowRun } = require('./scripts/pr_html_preview.cjs');
+            await resolveWorkflowRun({ github, context, core });
+
+      - name: Download rendered HTML
+        if: steps.resolve.outputs.count != '' && steps.resolve.outputs.count != '0'
+        uses: actions/download-artifact@v4
+        with:
+          name: html-pages
+          path: .pr-preview-source
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ github.event.workflow_run.id }}
+
+      - name: Checkout GitHub Pages
+        if: steps.resolve.outputs.count != '' && steps.resolve.outputs.count != '0'
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: .gh-pages
+
+      - name: Publish PR preview directories
+        if: steps.resolve.outputs.count != '' && steps.resolve.outputs.count != '0'
+        env:
+          PULL_REQUEST_NUMBERS: ${{ steps.resolve.outputs.pull_request_numbers }}
+        run: |
+          set -euo pipefail
+          mapfile -t pull_numbers < <(jq -r '.[]' <<<"$PULL_REQUEST_NUMBERS")
+          for pull_number in "${pull_numbers[@]}"; do
+            case "$pull_number" in
+              ''|*[!0-9]*) echo "Invalid pull request number: $pull_number" >&2; exit 1;;
+            esac
+            target=".gh-pages/previews/pr-$pull_number"
+            rm -rf -- "$target"
+            mkdir -p -- "$target"
+            cp -a .pr-preview-source/. "$target/"
+          done
+
+          git -C .gh-pages config user.name "github-actions[bot]"
+          git -C .gh-pages config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C .gh-pages add -A previews
+          if git -C .gh-pages diff --cached --quiet; then
+            exit 0
+          fi
+          git -C .gh-pages commit -m "Deploy HTML preview for PR $PULL_REQUEST_NUMBERS"
+
+          pushed=0
+          for attempt in 1 2 3; do
+            git -C .gh-pages pull --rebase origin gh-pages
+            if git -C .gh-pages push origin gh-pages; then
+              pushed=1
+              break
+            fi
+            sleep "$attempt"
+          done
+          test "$pushed" -eq 1
+
+      - name: Comment live preview URL
+        if: steps.resolve.outputs.count != '' && steps.resolve.outputs.count != '0'
+        uses: actions/github-script@v7
+        env:
+          PULL_REQUEST_NUMBERS: ${{ steps.resolve.outputs.pull_request_numbers }}
+          PREVIEW_COMMIT_SHA: ${{ github.event.workflow_run.head_sha }}
+          ARTIFACT_URL: ${{ steps.resolve.outputs.artifact_url }}
+        with:
+          script: |
+            const { commentPreview } = require('./scripts/pr_html_preview.cjs');
+            await commentPreview({
+              github,
+              context,
+              pullRequestNumbers: JSON.parse(process.env.PULL_REQUEST_NUMBERS),
+              commitSha: process.env.PREVIEW_COMMIT_SHA,
+              artifactUrl: process.env.ARTIFACT_URL,
             });
-            const matching = pulls.filter(pr =>
-              pr.state === 'open' && pr.base.ref === 'main' &&
-              pr.head.sha === run.head_sha && pr.head.ref === run.head_branch
-            );
-            if (matching.length === 0) {
-              core.info('No open pull request still points to this build.');
-              return;
-            }
-
-            const artifacts = await github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
-              owner, repo, run_id: run.id, per_page: 100
-            });
-            const artifact = artifacts
-              .filter(item => item.name === 'html-pages' && !item.expired)
-              .sort((a, b) => b.created_at.localeCompare(a.created_at))[0];
-            if (!artifact) {
-              core.setFailed('The successful build has no available html-pages artifact.');
-              return;
-            }
-
-            const marker = `<!-- pr-html-artifact: ${artifact.id} -->`;
-            const url = `${context.serverUrl}/${owner}/${repo}/actions/runs/${run.id}/artifacts/${artifact.id}`;
-            const body = `${marker}
-            **Pull request HTML** for commit \`${run.head_sha}\`: [Download html-pages](${url}).
-
-            These pages must be served over HTTP; opening \`index.html\` directly will not work. Sign in to GitHub and extract the archive, open a terminal in the extracted directory, and run \`python3 -m http.server 8000\`. Then visit http://localhost:8000/. Use the artifact for the latest successful build of the current commit.`;
-            for (const pr of matching) {
-              const comments = await github.paginate(github.rest.issues.listComments, {
-                owner, repo, issue_number: pr.number, per_page: 100
-              });
-              if (!comments.some(comment => comment.user?.login === 'github-actions[bot]' && comment.body?.includes(marker))) {
-                await github.rest.issues.createComment({ owner, repo, issue_number: pr.number, body });
-              }
-            }

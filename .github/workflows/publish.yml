@@ -9,6 +9,10 @@ on:
     - cron: '0 0 * * *'
   workflow_dispatch:
 
+permissions:
+  contents: write
+  pull-requests: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -55,14 +59,65 @@ jobs:
 
       - name: Add pull request HTML download to summary
         if: github.event_name == 'pull_request'
-        env:
-          ARTIFACT_URL: ${{ steps.html.outputs.artifact-url }}
         run: |
           {
             echo "## Pull request HTML"
-            echo "Download the [HTML pages]($ARTIFACT_URL) and extract them. These pages must be served over HTTP; opening \`index.html\` directly will not work."
-            echo "Open a terminal in the extracted directory, run \`python3 -m http.server 8000\`, and visit http://localhost:8000/ in your browser."
+            echo "The rendered pages are being published to GitHub Pages for direct browser access. The pull request comment will link to the live preview."
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Checkout GitHub Pages for PR preview
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: .gh-pages
+
+      - name: Publish live PR preview
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          PULL_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          case "$PULL_NUMBER" in
+            ''|*[!0-9]*) echo "Invalid pull request number" >&2; exit 1;;
+          esac
+          target=".gh-pages/previews/pr-$PULL_NUMBER"
+          rm -rf -- "$target"
+          mkdir -p -- "$target"
+          cp -a docs/html/. "$target/"
+
+          git -C .gh-pages config user.name "github-actions[bot]"
+          git -C .gh-pages config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C .gh-pages add -A -- "previews/pr-$PULL_NUMBER"
+          if ! git -C .gh-pages diff --cached --quiet; then
+            git -C .gh-pages commit -m "Deploy HTML preview for PR $PULL_NUMBER"
+            pushed=0
+            for attempt in 1 2 3; do
+              git -C .gh-pages pull --rebase origin gh-pages
+              if git -C .gh-pages push origin gh-pages; then
+                pushed=1
+                break
+              fi
+              sleep "$attempt"
+            done
+            test "$pushed" -eq 1
+          fi
+
+      - name: Comment live PR preview
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/github-script@v7
+        env:
+          ARTIFACT_URL: ${{ steps.html.outputs.artifact-url }}
+        with:
+          script: |
+            const { commentPreview } = require('./scripts/pr_html_preview.cjs');
+            await commentPreview({
+              github,
+              context,
+              pullRequestNumbers: [context.issue.number],
+              commitSha: context.payload.pull_request.head.sha,
+              artifactUrl: process.env.ARTIFACT_URL,
+            });
 
       - name: Upload Requirements Interchange Format (ReqIF) export
         uses: actions/upload-artifact@v4
@@ -76,13 +131,39 @@ jobs:
           name: questionnaires
           path: docs/html/vcr_questionnaires.xlsx
 
-      - name: (optional) Deploy to GitHub Pages (will not be executed on PRs or nightlies)
-        uses: Cecilapp/GitHub-Pages-deploy@v3
+      - name: Checkout GitHub Pages for main-site deploy
         if: ${{ github.event_name != 'pull_request' && github.event_name != 'schedule' }}
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        uses: actions/checkout@v4
         with:
-          build_dir: docs/html
-          email: ben.gardiner@nmfta.org
-          branch: gh-pages
-          jekyll: no
+          ref: gh-pages
+          path: .gh-pages
+
+      - name: Deploy main site while preserving PR previews
+        if: ${{ github.event_name != 'pull_request' && github.event_name != 'schedule' }}
+        run: |
+          set -euo pipefail
+          find .gh-pages -mindepth 1 -maxdepth 1 \
+            ! -name .git \
+            ! -name previews \
+            -exec rm -rf -- {} +
+          cp -a docs/html/. .gh-pages/
+          touch .gh-pages/.nojekyll
+
+          git -C .gh-pages config user.name "github-actions[bot]"
+          git -C .gh-pages config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C .gh-pages add -A
+          if git -C .gh-pages diff --cached --quiet; then
+            exit 0
+          fi
+          git -C .gh-pages commit -m "Deploy documentation from $GITHUB_SHA"
+
+          pushed=0
+          for attempt in 1 2 3; do
+            git -C .gh-pages pull --rebase origin gh-pages
+            if git -C .gh-pages push origin gh-pages; then
+              pushed=1
+              break
+            fi
+            sleep "$attempt"
+          done
+          test "$pushed" -eq 1

@@ -218,16 +218,22 @@ This verification step is integrated into GitHub Actions CI (`.github/workflows/
 
 ### Reviewing pull request HTML
 
-For every pull request targeting `main`, the build uploads an `html-pages`
-artifact. After a successful build, a separate workflow posts a download link
-in the pull request conversation, identifying the commit it built. The link is
-also available in the build summary under **Checks** and in the workflow run's
-**Artifacts** section. GitHub requires you to sign in to download artifacts.
+Successful pull request builds publish their `html-pages` content directly to:
 
-Extract the archive, open a terminal in the extracted directory, and run
-`python3 -m http.server`. Open `http://localhost:8000/` in your browser. Each
-new pull request commit creates a new build and artifact; use the latest
-successful run to review the current changes.
+```text
+https://nmfta-repo.github.io/nmfta-vehicle_cybersecurity_requirements/previews/pr-<number>/
+```
+
+The build updates an existing bot comment, when present, with that live GitHub
+Pages link and the exact source commit SHA. Same-repository pull requests
+deploy during the build. The trusted `workflow_run` follow-up deploys artifacts
+from other pull request contexts so the workflow never executes untrusted
+deployment code. The preview is removed when a same-repository pull request
+closes.
+
+The `html-pages` artifact remains available as a fallback. Main-branch
+publication replaces only the production site files and preserves all active
+`previews/` directories.
 
 
 
