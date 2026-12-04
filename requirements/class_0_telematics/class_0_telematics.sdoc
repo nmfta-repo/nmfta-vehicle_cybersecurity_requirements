@@ -220,16 +220,6 @@ RELATIONS:
   ROLE: Refines
 
 [REQUIREMENT]
-UID: C0-COMMS-M-040
-STATEMENT: >>>
-Class 0 wireless interfaces SHALL satisfy requirement COMMS-M-040.
-<<<
-RELATIONS:
-- TYPE: Parent
-  VALUE: M-040
-  ROLE: Refines
-
-[REQUIREMENT]
 UID: C0-COMMS-PS-010
 STATEMENT: >>>
 Class 0 wireless interfaces SHALL satisfy requirement COMMS-PS-010.
