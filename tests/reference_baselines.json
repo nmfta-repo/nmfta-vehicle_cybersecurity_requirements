@@ -142,13 +142,6 @@
       "criticality": "Medium",
       "cascaded_statement": "The vendor shall have procedures in place to ensure that components outside of the carrier’s direct control are not updated or modified without prior coordination and approval by an organization-defined individual or role"
     },
-    "C0-COMMS-M-040": {
-      "component": "Connectivity / Communications",
-      "tsrm_uid": "COMMS-M-040",
-      "parent_uid": "M-040",
-      "criticality": "High",
-      "cascaded_statement": "Vendors must provide manual backup/override capabilities to their safety related services to ensure that any failure of the device does not result in a safety issue."
-    },
     "C0-COMMS-PS-010": {
       "component": "Connectivity / Communications",
       "tsrm_uid": "COMMS-PS-010",
