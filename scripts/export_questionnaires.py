@@ -1,7 +1,7 @@
 import argparse
 import os
 import sys
-from typing import Optional
+from typing import Iterator, Optional
 
 import xlsxwriter
 from strictdoc.api import (
@@ -39,57 +39,84 @@ class ExportQuestionnaires:
             print(exc.to_print_message())  # noqa: T201
             sys.exit(1)
 
-    def resolve_ancestor_meta(self, node: SDocNode):
-        """
-        Recursively look up criticality and statement from the requirement
-        or its parent/ancestor nodes in the traceability graph.
-        """
+    def requirement_chain(self, node: SDocNode) -> list[SDocNode]:
+        """Return the requirement and all ancestors in leaf-to-root order."""
         assert self.traceability_index is not None
 
-        crit = node.get_meta_field_value_by_title("CRITICALITY")
-        title = node.get_meta_field_value_by_title("TITLE")
-        stmt = node.get_meta_field_value_by_title("STATEMENT")
-
-        current = node
-        parents = self.traceability_index.graph_database.get_link_values(
-            link_type=GraphLinkType.NODE_TO_PARENT_NODES,
-            lhs_node=current,
-            edge=ALL_EDGES,
-        )
-
-        parent_title = ""
-        parent_stmt = ""
-        while parents:
-            p_node = parents[0]
-            p_crit = p_node.get_meta_field_value_by_title("CRITICALITY")
-            if not crit and p_crit:
-                crit = p_crit
-
-            p_t = p_node.get_meta_field_value_by_title("TITLE")
-            if not parent_title and p_t:
-                parent_title = p_t
-
-            p_s = p_node.get_meta_field_value_by_title("STATEMENT")
-            if p_s:
-                parent_stmt = p_s
-
-            parents = self.traceability_index.graph_database.get_link_values(
-                link_type=GraphLinkType.NODE_TO_PARENT_NODES,
-                lhs_node=p_node,
-                edge=ALL_EDGES,
+        chain = [node]
+        pending = [node]
+        visited = {id(node)}
+        while pending:
+            current = pending.pop(0)
+            parents = list(
+                self.traceability_index.graph_database.get_link_values(
+                    link_type=GraphLinkType.NODE_TO_PARENT_NODES,
+                    lhs_node=current,
+                    edge=ALL_EDGES,
+                )
             )
+            parents.sort(key=lambda parent: parent.reserved_uid or "")
+            for parent in parents:
+                marker = id(parent)
+                if marker in visited:
+                    continue
+                visited.add(marker)
+                chain.append(parent)
+                pending.append(parent)
+        return chain
 
-        crit_str = crit.strip() if crit else "None"
-        display_title = title.strip() if title else parent_title.strip()
-        display_stmt = stmt.strip() if stmt else ""
-        if parent_stmt and parent_stmt.strip() != display_stmt:
-            if display_stmt:
-                display_stmt = f"{display_stmt}\n\nParent Requirement Details:\n{parent_stmt.strip()}"
-            else:
-                display_stmt = parent_stmt.strip()
+    @staticmethod
+    def _meta(node: SDocNode, field: str) -> str:
+        return (node.get_meta_field_value_by_title(field) or "").strip()
 
-        display_text = f"{display_title}\n{display_stmt}" if display_title else display_stmt
-        return crit_str, display_text
+    def _chain_entries(self, node: SDocNode) -> Iterator[tuple[SDocNode, str]]:
+        """Yield deduplicated statements in root-to-leaf order."""
+        entries = []
+        for ancestor in reversed(self.requirement_chain(node)):
+            statement = self._meta(ancestor, "STATEMENT")
+            normalized = " ".join(statement.split())
+            if normalized and normalized not in {
+                " ".join(existing.split()) for _, existing in entries
+            }:
+                entries.append((ancestor, statement))
+        yield from entries
+
+    def cascaded_requirement_text(self, node: SDocNode) -> str:
+        """
+        Render the effective requirement chain for a questionnaire recipient.
+
+        The normative root statement is shown first, followed by every
+        non-duplicated refinement that scopes it to the questionnaire row.
+        """
+        entries = list(self._chain_entries(node))
+        parts = []
+        for index, (entry_node, statement) in enumerate(entries):
+            title = self._meta(entry_node, "TITLE") or self._meta(
+                entry_node, "CATEGORY"
+            )
+            uid = entry_node.reserved_uid or "(no UID)"
+            heading = f"{uid} - {title}" if title else uid
+            if index == 0 and len(entries) > 1:
+                heading = f"Cascaded requirement: {heading}"
+            elif len(entries) > 1:
+                heading = f"Refinement: {heading}"
+            parts.append(f"{heading}\n{statement}")
+        return "\n\n".join(parts)
+
+    def resolve_ancestor_meta(self, node: SDocNode):
+        """
+        Resolve the display criticality and cascaded requirement text.
+        """
+        chain = self.requirement_chain(node)
+        criticality = next(
+            (
+                self._meta(entry, "CRITICALITY")
+                for entry in chain
+                if self._meta(entry, "CRITICALITY")
+            ),
+            "None",
+        )
+        return criticality, self.cascaded_requirement_text(node)
 
     def export(self) -> None:
         assert self.traceability_index is not None
@@ -101,7 +128,7 @@ class ExportQuestionnaires:
         fields = [
             "UID",
             "Criticality",
-            "Requirement Specification",
+            "Cascaded Requirement",
             "Yes",
             "In-Part",
             "No",
@@ -109,8 +136,8 @@ class ExportQuestionnaires:
             "Notes",
         ]
         column_widths = ExcelGenerator._init_columns_width(fields)
-        column_widths["Requirement Specification"].update(
-            {"max_width": column_widths["Requirement Specification"]["max_width"] * 5}
+        column_widths["Cascaded Requirement"].update(
+            {"max_width": column_widths["Cascaded Requirement"]["max_width"] * 5}
         )
         column_widths["Notes"].update(
             {"max_width": column_widths["Notes"]["max_width"] * 4}
@@ -140,6 +167,7 @@ class ExportQuestionnaires:
 
                 for idx, field in enumerate(fields):
                     worksheet.write(0, idx, field)
+                worksheet.freeze_panes(1, 0)
 
                 # Sort by criticality descending
                 def sort_key(node: SDocNode):
