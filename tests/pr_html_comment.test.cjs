@@ -3,28 +3,36 @@ const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
 
-const workflow = fs.readFileSync(path.join(__dirname, '../.github/workflows/pr-html-comment.yml'), 'utf8');
-const script = workflow.split('          script: |\n')[1]
-  .split('\n').map(line => line.startsWith('            ') ? line.slice(12) : line).join('\n');
-const execute = new (Object.getPrototypeOf(async function () {}).constructor)('github', 'context', 'core', script);
+const {
+  PREVIEW_MARKER,
+  commentPreview,
+  previewUrl,
+  resolveWorkflowRun,
+} = require('../scripts/pr_html_preview.cjs');
 
 const run = { id: 12, head_sha: 'abc123', head_branch: 'feature' };
-const pull = { number: 58, state: 'open', base: { ref: 'main' }, head: { ref: 'feature', sha: 'abc123' } };
+const pull = {
+  number: 58,
+  state: 'open',
+  base: { ref: 'stack-parent' },
+  head: { ref: 'feature', sha: 'abc123' },
+};
 
-async function invoke({ pulls = [pull], artifacts = [{ id: 42, name: 'html-pages', expired: false, created_at: '2026-01-01' }], comments = [] } = {}) {
-  const calls = [];
+async function resolve({
+  pulls = [pull],
+  artifacts = [{
+    id: 42,
+    name: 'html-pages',
+    expired: false,
+    created_at: '2026-01-01',
+  }],
+} = {}) {
+  const outputs = {};
   const failures = [];
-  const methods = {
-    pulls: async () => pulls,
-    artifacts: async () => artifacts,
-    comments: async () => comments,
-    create: async params => calls.push(params),
-  };
   const github = {
     rest: {
-      repos: { listPullRequestsAssociatedWithCommit: methods.pulls },
-      actions: { listWorkflowRunArtifacts: methods.artifacts },
-      issues: { listComments: methods.comments, createComment: methods.create },
+      repos: { listPullRequestsAssociatedWithCommit: async () => pulls },
+      actions: { listWorkflowRunArtifacts: async () => artifacts },
     },
     paginate: (method, params) => method(params),
   };
@@ -33,48 +41,115 @@ async function invoke({ pulls = [pull], artifacts = [{ id: 42, name: 'html-pages
     repo: { owner: 'org', repo: 'repo' },
     serverUrl: 'https://github.com',
   };
-  await execute(github, context, { info: () => {}, setFailed: message => failures.push(message) });
-  return { calls, failures };
+  const core = {
+    info: () => {},
+    setFailed: message => failures.push(message),
+    setOutput: (name, value) => { outputs[name] = value; },
+  };
+  await resolveWorkflowRun({ github, context, core });
+  return { failures, outputs };
 }
 
-test('posts the current artifact to the matching PR', async () => {
-  const { calls, failures } = await invoke();
+test('resolves a stacked PR and the latest HTML artifact', async () => {
+  const { failures, outputs } = await resolve();
   assert.deepEqual(failures, []);
-  assert.equal(calls.length, 1);
-  assert.equal(calls[0].issue_number, 58);
-  assert.match(calls[0].body, /commit `abc123`/);
-  assert.match(calls[0].body, /https:\/\/github\.com\/org\/repo\/actions\/runs\/12\/artifacts\/42/);
+  assert.equal(outputs.count, '1');
+  assert.deepEqual(JSON.parse(outputs.pull_request_numbers), [58]);
+  assert.match(outputs.artifact_url, /\/artifacts\/42$/);
 });
 
 test('ignores stale, closed, and unrelated pull requests', async () => {
   const pulls = [
     { ...pull, head: { ...pull.head, sha: 'newer' } },
     { ...pull, state: 'closed' },
-    { ...pull, base: { ref: 'other' } },
     { ...pull, head: { ...pull.head, ref: 'other' } },
   ];
-  assert.equal((await invoke({ pulls })).calls.length, 0);
+  const { outputs } = await resolve({ pulls });
+  assert.equal(outputs.count, '0');
+  assert.equal(outputs.pull_request_numbers, '[]');
 });
 
 test('fails explicitly when the HTML artifact is unavailable', async () => {
-  const { calls, failures } = await invoke({ artifacts: [{ id: 42, name: 'html-pages', expired: true }] });
-  assert.equal(calls.length, 0);
+  const { failures } = await resolve({
+    artifacts: [{
+      id: 42,
+      name: 'html-pages',
+      expired: true,
+      created_at: '2026-01-01',
+    }],
+  });
   assert.equal(failures.length, 1);
 });
 
-test('does not duplicate bot comments but posts a new artifact from a rerun', async () => {
-  const comments = [{ user: { login: 'github-actions[bot]' }, body: '<!-- pr-html-artifact: 42 -->' }];
-  assert.equal((await invoke({ comments })).calls.length, 0);
-  const artifacts = [
-    { id: 42, name: 'html-pages', expired: false, created_at: '2026-01-01' },
-    { id: 40, name: 'html-pages', expired: false, created_at: '2026-01-02' },
-  ];
-  const { calls } = await invoke({ artifacts, comments });
-  assert.equal(calls.length, 1);
-  assert.match(calls[0].body, /artifacts\/40/);
+async function comment({ comments = [] } = {}) {
+  const created = [];
+  const updated = [];
+  const github = {
+    rest: {
+      issues: {
+        listComments: async () => comments,
+        createComment: async params => created.push(params),
+        updateComment: async params => updated.push(params),
+      },
+    },
+    paginate: (method, params) => method(params),
+  };
+  const context = { repo: { owner: 'org', repo: 'repo' } };
+  await commentPreview({
+    github,
+    context,
+    pullRequestNumbers: [58],
+    commitSha: 'abc123',
+    artifactUrl: 'https://github.com/org/repo/actions/runs/12/artifacts/42',
+  });
+  return { created, updated };
+}
+
+test('comments a directly browsable preview URL', async () => {
+  const { created } = await comment();
+  assert.equal(created.length, 1);
+  assert.equal(created[0].issue_number, 58);
+  assert.match(created[0].body, /commit `abc123`/);
+  assert.match(created[0].body, /https:\/\/org\.github\.io\/repo\/previews\/pr-58\//);
+  assert.match(created[0].body, /\/artifacts\/42/);
 });
 
-test('does not trust another user to suppress the bot comment', async () => {
-  const comments = [{ user: { login: 'someone' }, body: '<!-- pr-html-artifact: 42 -->' }];
-  assert.equal((await invoke({ comments })).calls.length, 1);
+test('updates its own prior preview comment', async () => {
+  const existing = {
+    id: 99,
+    user: { login: 'github-actions[bot]' },
+    body: PREVIEW_MARKER,
+  };
+  const { created, updated } = await comment({ comments: [existing] });
+  assert.equal(created.length, 0);
+  assert.equal(updated.length, 1);
+  assert.equal(updated[0].comment_id, 99);
+});
+
+test('does not trust another user to suppress the preview comment', async () => {
+  const existing = {
+    id: 100,
+    user: { login: 'someone' },
+    body: PREVIEW_MARKER,
+  };
+  assert.equal((await comment({ comments: [existing] })).created.length, 1);
+});
+
+test('publish workflows deploy previews while preserving the main site', () => {
+  const publish = fs.readFileSync(
+    path.join(__dirname, '../.github/workflows/publish.yml'),
+    'utf8',
+  );
+  const trusted = fs.readFileSync(
+    path.join(__dirname, '../.github/workflows/pr-html-comment.yml'),
+    'utf8',
+  );
+  assert.match(publish, /previews\/pr-\$PULL_NUMBER/);
+  assert.match(publish, /! -name previews/);
+  assert.match(trusted, /actions\/download-artifact@v4/);
+  assert.match(trusted, /previews\/pr-\$pull_number/);
+  assert.equal(
+    previewUrl('org', 'repo', 58),
+    'https://org.github.io/repo/previews/pr-58/',
+  );
 });
