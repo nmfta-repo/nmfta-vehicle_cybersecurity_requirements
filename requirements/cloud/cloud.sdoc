@@ -610,3 +610,63 @@ RELATIONS:
 - TYPE: Parent
   VALUE: SII-200
   ROLE: Refines
+
+[REQUIREMENT]
+UID: CLOUD-AC-020
+STATEMENT: >>>
+This Cloud or Back-end component must satisfy requirement AC-020
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: AC-020
+  ROLE: Refines
+
+[REQUIREMENT]
+UID: CLOUD-CM-010
+STATEMENT: >>>
+This Cloud or Back-end component must satisfy requirement CM-010
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: CM-010
+  ROLE: Refines
+
+[REQUIREMENT]
+UID: CLOUD-SCP-093
+STATEMENT: >>>
+This Cloud or Back-end component must satisfy requirement SCP-093
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SCP-093
+  ROLE: Refines
+
+[REQUIREMENT]
+UID: CLOUD-SCP-100
+STATEMENT: >>>
+This Cloud or Back-end component must satisfy requirement SCP-100
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SCP-100
+  ROLE: Refines
+
+[REQUIREMENT]
+UID: CLOUD-SCP-140
+STATEMENT: >>>
+This Cloud or Back-end component must satisfy requirement SCP-140
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SCP-140
+  ROLE: Refines
+
+[REQUIREMENT]
+UID: CLOUD-SII-190
+STATEMENT: >>>
+This Cloud or Back-end component must satisfy requirement SII-190
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SII-190
+  ROLE: Refines

@@ -60,7 +60,7 @@ class CategoryRefactorTests(unittest.TestCase):
             (ROOT / "tests/reference_baselines.json").read_text(encoding="utf-8")
         )["telematics"]
         self.assertEqual(set(baseline), expected)
-        self.assertEqual(len(expected), 173)
+        self.assertEqual(len(expected), 185)
 
     def test_new_categories_have_heuristics_and_examples(self):
         cloud = (REQUIREMENTS / "cloud/cloud.sdoc").read_text(encoding="utf-8")
