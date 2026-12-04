@@ -198,6 +198,10 @@ python scripts/export_questionnaires.py . --output-dir docs/html/
     - `Class 0 - Cloud Back-end` (cloud hosting, server APIs, and fleet management portals)
     - `Class 0 - Mobile App` (driver interfaces, cab displays, and mobile applications)
   - **Classes 1 through 7**: Generates dedicated worksheets for each physical controller class.
+- Each **Cascaded Requirement** cell contains the inherited abstract
+  requirement first, followed by the unique refinement statements in
+  root-to-leaf order. Suppliers can answer from the complete requirement
+  chain without navigating back to the StrictDoc parent documents.
 
 ### Step 4: Validate Cascaded Requirements & Text Fidelity
 
