@@ -258,13 +258,14 @@ STATEMENT: >>>
      border-collapse: separate;
      border-spacing: 0;
      font-size: .78rem;
-     width: max-content;
-     min-width: 100%;
+     table-layout: fixed;
+     width: 100%;
+     min-width: 0;
    }}
    .vcr-matrix th, .vcr-matrix td {{
      border-right: 1px solid #d0d5dd;
      border-bottom: 1px solid #d0d5dd;
-     padding: .42rem .55rem;
+     padding: .42rem .3rem;
    }}
    .vcr-matrix thead th {{
      position: sticky;
@@ -277,15 +278,16 @@ STATEMENT: >>>
    .vcr-matrix thead th:first-child {{
      left: 0;
      z-index: 4;
-     min-width: 17rem;
+     width: 30%;
+     min-width: 0;
      text-align: left;
    }}
    .vcr-matrix tbody th {{
      position: sticky;
      left: 0;
      z-index: 2;
-     min-width: 17rem;
-     max-width: 28rem;
+     width: 30%;
+     min-width: 0;
      background: #fff;
      text-align: left;
    }}
@@ -298,7 +300,8 @@ STATEMENT: >>>
      background-color: #fff7d6;
    }}
    .vcr-allocation {{
-     min-width: 3rem;
+     width: 7%;
+     min-width: 0;
      text-align: center;
    }}
    .vcr-matrix-title {{
