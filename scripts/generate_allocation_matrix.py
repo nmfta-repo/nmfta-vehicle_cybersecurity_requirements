@@ -363,11 +363,6 @@ def parse_args(argv: Iterable[str] | None = None) -> argparse.Namespace:
         default="docs/requirement_allocation_matrix.sdoc",
         help="Output path relative to the repository root.",
     )
-    parser.add_argument(
-        "--check",
-        action="store_true",
-        help="Fail when the checked-in generated file is stale.",
-    )
     return parser.parse_args(argv)
 
 
@@ -383,20 +378,6 @@ def main(argv: Iterable[str] | None = None) -> int:
     except (KeyError, OSError, ValueError) as error:
         print(f"Unable to generate allocation matrix: {error}", file=sys.stderr)
         return 1
-
-    if args.check:
-        if not output.exists() or output.read_text() != generated:
-            print(
-                f"{output.relative_to(root)} is stale. Run "
-                f"`python scripts/generate_allocation_matrix.py {args.root}`.",
-                file=sys.stderr,
-            )
-            return 1
-        print(
-            f"Verified {output.relative_to(root)} contains 117 requirements and "
-            "10 concrete class columns."
-        )
-        return 0
 
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(generated)

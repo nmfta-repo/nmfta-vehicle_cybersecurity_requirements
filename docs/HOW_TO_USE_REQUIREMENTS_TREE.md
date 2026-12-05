@@ -188,14 +188,13 @@ pip install strictdoc xlsxwriter
 python scripts/generate_allocation_matrix.py .
 ```
 
-The generator reads the StrictDoc traceability graph and writes
-`docs/requirement_allocation_matrix.sdoc`. Because that document is listed in
-`strictdoc_config.py`, it appears under **docs/** in the interactive project
-landing tree and is exported with the rest of the requirements.
-
-Use `python scripts/generate_allocation_matrix.py . --check` to verify that
-the committed matrix matches the current allocation graph. This check runs in
-the publishing workflow before the HTML export.
+The generator reads the StrictDoc traceability graph and writes the
+build-only file `docs/requirement_allocation_matrix.sdoc`. Because that
+document is listed in `strictdoc_config.py`, it appears under **docs/** in the
+interactive project landing tree and is exported with the rest of the
+requirements. The generated file is deliberately not committed. The
+publishing workflow creates it immediately before the StrictDoc export and
+removes it afterward.
 
 ### Step 3: Build Documentation (HTML & ReqIF)
 
