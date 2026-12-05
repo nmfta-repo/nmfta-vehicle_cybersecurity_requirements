@@ -919,6 +919,7 @@ The following Boundary Potential Pivot requirements also apply to Class 3 device
 
 [REQUIREMENT]
 UID: C3-NGW-S-001
+TITLE: Assure Potential-Pivot Security
 STATEMENT: >>>
 Class 3 devices that could perform Boundary Gateway behaviors if controlled by an attacker SHALL satisfy requirement NGW-S-001.
 <<<
@@ -929,6 +930,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: C3-NGW-S-002
+TITLE: Prevent Potential-Pivot Transport
 STATEMENT: >>>
 Class 3 devices that could perform Boundary Gateway behaviors if controlled by an attacker SHALL satisfy requirement NGW-S-002.
 <<<
@@ -939,6 +941,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: C3-NGW-S-003
+TITLE: Prevent Potential-Pivot Translation
 STATEMENT: >>>
 Class 3 devices that could perform Boundary Gateway behaviors if controlled by an attacker SHALL satisfy requirement NGW-S-003.
 <<<
@@ -949,6 +952,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: C3-NGW-S-004
+TITLE: Prevent Potential-Pivot Filtering
 STATEMENT: >>>
 Class 3 devices that could perform Boundary Gateway behaviors if controlled by an attacker SHALL satisfy requirement NGW-S-004.
 <<<
@@ -959,6 +963,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: C3-NGW-S-005
+TITLE: Prevent Potential-Pivot Encapsulation
 STATEMENT: >>>
 Class 3 devices that could perform Boundary Gateway behaviors if controlled by an attacker SHALL satisfy requirement NGW-S-005.
 <<<
