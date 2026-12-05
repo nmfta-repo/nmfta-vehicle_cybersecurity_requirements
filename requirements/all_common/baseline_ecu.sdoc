@@ -22,6 +22,7 @@ Audit and Accountability
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Record Security Logs
 STATEMENT: >>>
 The OEM's system shall record event and system logs
 <<<
@@ -51,6 +52,7 @@ Protecting Data on Devices
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Separate Protected Data
 STATEMENT: >>>
 OEM devices will implement least privilege for the memory spaces of processes handling protected data. i.e. data in-use, of the categories of sensitive protected data above, or shall be segmented from software components which do not handle such data. Acceptable segmentations include Mandatory Filesystem Access Controls and Mandatory Volatile Memory Access Controls.
 <<<
@@ -92,6 +94,7 @@ Protecting Actions on Devices
 CRITICALITY: >>>
 High
 <<<
+TITLE: Enforce Least Privilege
 STATEMENT: >>>
 All actions taken by the OEM's system that are capable of supporting access controls shall be configured such that each user account or process/service account are assigned only the minimal privileges required to perform the specific, intended, actions of the user or process/service account.
 <<<
@@ -123,6 +126,7 @@ Access Control
 CRITICALITY: >>>
 High
 <<<
+TITLE: Require Cryptographic Authentication
 STATEMENT: >>>
 The OEM's system shall employ cryptographic authentication to prevent unauthorized access to systems and data.
 <<<
@@ -158,6 +162,7 @@ Access Control
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Document Unauthenticated Actions
 STATEMENT: >>>
 The OEM shall identify all instances where the system includes actions that cannot support access authentication and/or execute with elevated privileges
 <<<
@@ -181,6 +186,7 @@ Access Control
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Protect Device Identity
 STATEMENT: >>>
 Identifying information about the connected devices will not be made available without authentication first.
 <<<
@@ -204,6 +210,7 @@ Access Control
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Document Remote Access
 STATEMENT: >>>
 All remote access methods and possible remote actions to/on system shall be documented.
 <<<
@@ -224,6 +231,7 @@ Access Control
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Inventory Wireless Interfaces
 STATEMENT: >>>
 For all components of the system, the OEM shall provide a listing of all wireless communication interfaces to the system and specify how the interfaces can be configured and/or disabled.
 <<<
@@ -247,6 +255,7 @@ Access Control
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Secure Wi-Fi Authentication
 STATEMENT: >>>
 The OEM shall not use any deprecated encryption+authentication on any Wi-Fi interface of the device. At the time of drafting this includes WEP, WPS or open/none.
 <<<
@@ -267,6 +276,7 @@ Access Control
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Secure Bluetooth Pairing
 STATEMENT: >>>
 The OEM shall implement, for all Bluetooth interfaces,  pairing that must be specifically allowed by physical controls on the device and be time-limited. Furthermore, pairing will not use legacy pairing or passkey entry.
 <<<
@@ -287,6 +297,7 @@ Access Control
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Upgrade Wireless Security
 STATEMENT: >>>
 Any and all software or firmware implementing wireless interface encrytion+authentication (those satisfying AC-061 and AC-062 above) will be prepared for future deprecation of methods. i.e. That software/firmware is upgradable.
 <<<
@@ -302,6 +313,7 @@ Identification and Authentication
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Limit Authentication Attempts
 STATEMENT: >>>
 Authentication attempts to the OEM’s devices and backends shall be rate-limited to an industry accepted rate.
 <<<
@@ -327,6 +339,7 @@ Device-Local Authentication
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Use Unique Local Credentials
 STATEMENT: >>>
 All authentication offered on device-local interfaces shall expect credentials which are unique to each device instance and uncorrelated to any and all public information about the device.
 <<<
@@ -354,6 +367,7 @@ Protecting Actions on Devices
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Limit System Functionality
 STATEMENT: >>>
 All components of the OEM's system shall be configured to utilize the principle of least functionality and use only the services necessary for secure operations of the system. Additionally, customers should have the option of disabling any features they do not want or do not need by having unnecessary services’ executables removed or at least disabled such that their execution (by even superuser) is not possible in deployed systems.
 <<<
@@ -389,6 +403,7 @@ Configuration Management
 CRITICALITY: >>>
 High
 <<<
+TITLE: Protect Troubleshooting Services
 STATEMENT: >>>
 The OEM’s devices shall have all services used for troubleshooting disabled or properly protected from unauthorized access and use.
 <<<
@@ -418,6 +433,7 @@ Configuration Management
 CRITICALITY: >>>
 High
 <<<
+TITLE: Disable Debug Interfaces
 STATEMENT: >>>
 OEM ensures that any and all interfaces used for testing or debug are unavailable in production builds of the devices
 <<<
@@ -459,6 +475,7 @@ Configuration Management
 CRITICALITY: >>>
 High
 <<<
+TITLE: Secure Default Configuration
 STATEMENT: >>>
 The OEMs’ devices shall have a default system configuration that ensures security ‘out of the box’. In other words, the default configuration should be the most-secure and any additional features should be disabled by default and have their security implications communicated in documentation.
 <<<
@@ -480,6 +497,7 @@ Identification and Authentication
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Authenticate Remote Hosts
 STATEMENT: >>>
 All remote hosts of the OEM's system shall be configured to uniquely identify and authenticate all other remote hosts of the system and/or any other interfacing systems.
 <<<
@@ -504,6 +522,7 @@ Identification and Authentication
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Protect Device Authenticators
 STATEMENT: >>>
 Any authenticators (unique identification) for devices used in OEM’s systems shall be uncorrelated to any and all public information about the device, e.g. lot number, product number, serial number MAC address are all unacceptable inputs to device identifiers.
 
@@ -525,6 +544,7 @@ Identification and Authentication
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Use FIPS-Compliant Cryptography
 STATEMENT: >>>
 Cryptographic modules used in the OEM's system shall be compliant with Federal Information Processing Standards (FIPS) 140-2: Level 1.
 <<<
@@ -557,6 +577,7 @@ Incidence Response
 CRITICALITY: >>>
 High
 <<<
+TITLE: Document Incident Response
 STATEMENT: >>>
 The OEM shall have a documented incident response plan (IRP) in place which provides the carriers with a point of contact for components used within their system
 <<<
@@ -599,6 +620,7 @@ Maintenance
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Coordinate Component Changes
 STATEMENT: >>>
 The OEM shall have procedures in place to ensure that components outside of the carrier’s direct control are not updated or modified without prior coordination and approval by an organization-defined individual or role
 <<<
@@ -625,6 +647,7 @@ Maintenance
 CRITICALITY: >>>
 High
 <<<
+TITLE: Test Backup Restoration
 STATEMENT: >>>
 The OEM shall have procedures in place to test backup restoration processes of their own systems and their own facilities on at least an annual basis.
 <<<
@@ -654,6 +677,7 @@ Disposal of Goods
 CRITICALITY: >>>
 High
 <<<
+TITLE: Establish Media Disposal Policy
 STATEMENT: >>>
 The OEM must have a disposal of goods policy which covers the management of all computer equipment and storage media dealing with customer information including but not limited to PII and customer business operations data.
 <<<
@@ -674,6 +698,7 @@ Disposal of Goods
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Sanitize Before Disposal
 STATEMENT: >>>
 The OEM's disposal of goods policy must forbid disposal in skips, dumps or landfills until it has been processed to purge or clear previously stored information.
 <<<
@@ -694,6 +719,7 @@ Disposal of Goods
 CRITICALITY: >>>
 Low
 <<<
+TITLE: Use Approved Sanitization
 STATEMENT: >>>
 The OEM's processes to remove previously stored information must include acceptable processes for magnetic media, solid-state media, printers, scanners, laptops, smartphones, server and desktop computers.
 <<<
@@ -712,6 +738,7 @@ Maintenance
 CRITICALITY: >>>
 High
 <<<
+TITLE: Provide Safety Overrides
 STATEMENT: >>>
 OEMs must provide manual backup/override capabilities to their safety related services to ensure that any failure of the device does not result in a safety issue.
 <<<
@@ -730,6 +757,7 @@ Planning
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Maintain System Security Plan
 STATEMENT: >>>
 The OEM shall have a System Security Plan (SSP) which details a clear and concise understanding of authorization boundaries of the system.
 <<<
@@ -772,6 +800,7 @@ Planning
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Document Security Architecture
 STATEMENT: >>>
 The OEM shall have a documented Information Security Architecture (ISA) for the system.
 <<<
@@ -808,6 +837,7 @@ Planning
 CRITICALITY: >>>
 High
 <<<
+TITLE: Provide Open Telematics API
 STATEMENT: >>>
 The OEM shall provide interfaces to their backend using the Open Telematics API -- enabling carriers to have failover to other providers to avoid interruptions due to single point of failure in provider telematics services.
 <<<
@@ -833,6 +863,7 @@ Personnel Security
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Maintain Personnel Security
 STATEMENT: >>>
 The OEM shall have personnel security policies & procedures, position risk categorization, personnel screening, personnel termination, personnel transfer, access agreements and third-party personnel security.
 <<<
@@ -873,6 +904,7 @@ Risk Assessment
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Perform Risk Assessments
 STATEMENT: >>>
 OEM shall have risk assessments conducted at an industry accepted rate. Resulting risk assessment documentation should include all components and the overall system that is within the OEM's control.
 <<<
@@ -904,6 +936,7 @@ Risk Assessment
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Apply Risk Findings
 STATEMENT: >>>
 The OEM shall use the results of risk assessments to influence systems development and processes.
 <<<
@@ -937,6 +970,7 @@ Security Management
 CRITICALITY: >>>
 High
 <<<
+TITLE: Maintain Security Plan
 STATEMENT: >>>
 The OEM shall have an Information Security Management Plan (ISMP).
 <<<
@@ -1012,6 +1046,7 @@ Security Assessment and Authorization
 CRITICALITY: >>>
 High
 <<<
+TITLE: Conduct Penetration Testing
 STATEMENT: >>>
 The OEM shall have penetration testing performed, to an industry accepted best practice, at an industry accepted pace.
 
@@ -1048,6 +1083,7 @@ System and Service Acquisition
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Perform Security Testing
 STATEMENT: >>>
 OEM shall have Security Testing and Evaluation (ST&E) of the system and/or components that includes all results of the security testing and evaluation, including discovered vulnerabilities and a plan/process to mitigate discovered vulnerabilities or weaknesses in the system.
 <<<
@@ -1075,6 +1111,7 @@ System and Service Acquisition
 CRITICALITY: >>>
 Low
 <<<
+TITLE: Assess Supplier Security
 STATEMENT: >>>
 The OEM shall perform due diligence to ensure its suppliers also meet the OEM's security requirements
 <<<
@@ -1096,6 +1133,7 @@ Security Management
 CRITICALITY: >>>
 High
 <<<
+TITLE: Manage Cryptographic Keys
 STATEMENT: >>>
 Cryptographic keys used in the OEMs’ systems must be generated, stored and managed according to industry best practice.
 <<<
@@ -1116,6 +1154,7 @@ Protecting Communications paths for systems
 CRITICALITY: >>>
 High
 <<<
+TITLE: Protect External Communications
 STATEMENT: >>>
 Communication paths that traverse outside controlled boundaries must protect confidentiality and integrity of data
 <<<
@@ -1160,6 +1199,7 @@ Protecting Communication paths for systems
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Use Unique Communication Secrets
 STATEMENT: >>>
 Communication path cryptographic protections must not use identities, keys or shared secrets which are common across multiple deployed devices
 <<<
@@ -1178,6 +1218,7 @@ Protecting Data on Devices
 CRITICALITY: >>>
 High
 <<<
+TITLE: Protect Data at Rest
 STATEMENT: >>>
 Measures will be taken by OEMs to protect the confidentiality of any information at rest on the devices that could be interpreted as Sensitive and/or Personally Identifiable Information. This sensitive information is defined in SCP-030 where ‘at rest’ is understood to mean any state where the data is in a non-volatile storage medium, e.g. eMMC not RAM.
 <<<
@@ -1216,6 +1257,7 @@ Protecting Data on Devices
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Document Data Protection
 STATEMENT: >>>
 OEMs will supply documentation detailing what data is and is not protected at rest by cryptography.
 
@@ -1233,6 +1275,7 @@ Protecting Data on Devices
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Protect Storage Keys
 STATEMENT: >>>
 Data protected at rest will be protected using cryptographic keys which are not correlated to any public information about the devices.
 
@@ -1265,6 +1308,7 @@ Protecting Data in the Backend
 CRITICALITY: >>>
 High
 <<<
+TITLE: Isolate Customer Data
 STATEMENT: >>>
 All customer-related data will be logically segmented (e.g. encrypted with segmented keys) such that it is possible to produce all data related to one customer without inadvertently exposing any data of any others.
 <<<
@@ -1298,6 +1342,7 @@ Protecting Vehicle Network Escalation from Devices
 CRITICALITY: >>>
 High
 <<<
+TITLE: Limit Vehicle Network Commands
 STATEMENT: >>>
 The OEM shall enforce controls integrated into the telematics device to limit the possible commands and data transmitted to the vehicle network.
 <<<
@@ -1327,6 +1372,7 @@ System and Communication Protocols
 CRITICALITY: >>>
 High
 <<<
+TITLE: Protect Remote Sessions
 STATEMENT: >>>
 The OEM's system shall implement protection of communications sessions against attacks including session hijacking and traffic manipulation. Where a session is understood to mean a time-limited authenticated login with the cloud/back-end.
 
@@ -1376,6 +1422,7 @@ System and Communication Protocols
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Validate Certificate Trust
 STATEMENT: >>>
 The OEM shall implement checks for expired certificates and ensure the ability to remove trust in any given root certificate authority from their systems and devices PKI implementations.
 <<<
@@ -1422,6 +1469,7 @@ System and Communication Protocols
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Limit Session Inactivity
 STATEMENT: >>>
 The OEMs’ systems shall implement protection of remote communication sessions by implementation of an inactivity timer that disconnects / de-authenticates the user after no more than 5 minutes of inactivity.
 <<<
@@ -1440,6 +1488,7 @@ System and Communication Protocols
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Isolate Execution Domains
 STATEMENT: >>>
 The OEM's system shall separate execution domains and/or processes (e.g. process isolation within both the telematics device and back-end system and between the serial communications in the telematics device and the interface to the vehicle network)
 <<<
@@ -1462,6 +1511,7 @@ System and Communication Protocols
 CRITICALITY: >>>
 High
 <<<
+TITLE: Enable Secure Data Export
 STATEMENT: >>>
 The OEM’s system shall provide a means to download unstructured customer data. This download will occur over secured communication protocols.
 <<<
@@ -1487,6 +1537,7 @@ Unique API Keys and API Passwords
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Prevent Shared Credentials
 STATEMENT: >>>
 The OEM’s software shall not contain any credentials that are shared among other copies of software; e.g. the software cannot contain hardcoded API keys or API passwords
 <<<
@@ -1514,6 +1565,7 @@ System and Communication Protocols
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Limit Deprecated Protocols
 STATEMENT: >>>
 OEMs shall limit hardware support for deprecated or insecure communications protocols. This includes those with known vulnerabilities.
 <<<
@@ -1536,6 +1588,7 @@ Protecting Data on Devices
 CRITICALITY: >>>
 Low
 <<<
+TITLE: Prevent Authentication Brute Force
 STATEMENT: >>>
 OEMs must ensure that their authentication mechanism is protected against brute force attacks. This includes ensuring that any password storage functions provide sufficient security through the use of industry best practice hashing mechanisms (such as BCrypt), as well as providing limits on access to sensitive services.
 <<<
@@ -1554,6 +1607,7 @@ Protecting Firmware on Devices
 CRITICALITY: >>>
 High
 <<<
+TITLE: Remediate System Flaws
 STATEMENT: >>>
 The OEM shall have a process for remediating flaws in deployed devices and backend systems.
 
@@ -1586,6 +1640,7 @@ Protecting Firmware on Devices
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Secure Over-the-Air Updates
 STATEMENT: >>>
 The OEM shall implement/deploy secure over the air update systems including assurances of integrity & authenticity. Als a means of denying the use of old potentially compromised signing keys.
 <<<
@@ -1618,6 +1673,7 @@ Protecting Firmware on Devices
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Mitigate Vulnerabilities
 STATEMENT: >>>
 The OEM shall have a capability to mitigate vulnerabilities across all devices, backend applications, and systems. Identified vulnerabilities are remediated or mitigated using suitable compensating controls on a timeline predicated by the severity of the vulnerability identified.
 <<<
@@ -1651,6 +1707,7 @@ Protecting Firmware on Devices
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Meet Remediation Timelines
 STATEMENT: >>>
 Identified vulnerabilities are remediated or mitigated using suitable compensating controls on a timeline predicated by the severity of the vulnerability identified. Taking no longer than the following elapsed times: high in 30d, moderate in 90d and low in 180d.
 
@@ -1688,6 +1745,7 @@ Protecting Firmware on Devices
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Require Signed Software
 STATEMENT: >>>
 The OEM shall use digitally signed software on devices and prohibit execution of unsigned or invalidly signed software.
 <<<
@@ -1723,6 +1781,7 @@ Protecting Firmware on Devices
 CRITICALITY: >>>
 High
 <<<
+TITLE: Verify Secure Boot
 STATEMENT: >>>
 The OEM shall utilize a boot verification process implemented such that boot verification key material is protected from tampering and disclosure.
 <<<
@@ -1757,6 +1816,7 @@ Protecting Firmware on Devices
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Require Hardware Root of Trust
 STATEMENT: >>>
 OEMs shall implement a hardware based root of trust for boot authentication of the device.
 <<<
@@ -1777,6 +1837,7 @@ Protecting Firmware on Devices
 CRITICALITY: >>>
 Low
 <<<
+TITLE: Verify Device Firmware
 STATEMENT: >>>
 The OEM shall provide a means (and document the process) for customers to verify the firmware in their devices.
 <<<
@@ -1805,6 +1866,7 @@ Protecting Firmware on Devices
 CRITICALITY: >>>
 High
 <<<
+TITLE: Enable Code Safety Features
 STATEMENT: >>>
 The OEM shall utilize an array of code safety features across the entire collection of executables in its devices: ASLR, DEP, CFI, Stack Guards, Fortification, and RELRO. Unless that code safety feature is not applicable on the system architecture, in which case it should be noted.
 <<<
@@ -1835,6 +1897,7 @@ Protecting Firmware on Devices
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Sanitize Untrusted Inputs
 STATEMENT: >>>
 The OEM shall use the techniques of sanitizing/filtering inputs, segmenting memory spaces of input parsers from other execution and/or using provably correct or memory safe languages for input processing.
 <<<
@@ -1857,6 +1920,7 @@ Protecting Firmware on Devices
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Fail Secure
 STATEMENT: >>>
 The OEM shall design security components that fail-secure to protect integrity of systems and data.
 <<<
@@ -1883,6 +1947,7 @@ Protecting Firmware on Devices
 CRITICALITY: >>>
 Low
 <<<
+TITLE: Protect Runtime Code
 STATEMENT: >>>
 The OEM shall utilize protective mechanisms to protect components from unauthorized runtime/volatile modification of code.
 <<<
@@ -1912,6 +1977,7 @@ Vulnerability Management
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Support Responsible Disclosure
 STATEMENT: >>>
 The OEM shall maintain a responsible disclosure program that allows for vulnerabilities discovered in the system (device, mobile app or backend) by researchers, and other external entities to be reported, tracked and mitigated.
 
@@ -1952,6 +2018,7 @@ Incident Response
 CRITICALITY: >>>
 High
 <<<
+TITLE: Monitor Unauthorized Activity
 STATEMENT: >>>
 The OEM must monitor information systems for attack and unauthorized access including employing automated analysis tools
 <<<
@@ -1978,6 +2045,7 @@ Vulnerability Management
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Scan Operating Environment
 STATEMENT: >>>
 The OEM conducts regular vulnerability scans of operating environment to verify software components in use have been patched according to remediation SLAs.
 <<<
@@ -2009,6 +2077,7 @@ Vulnerability Management
 CRITICALITY: >>>
 Low
 <<<
+TITLE: Manage Vulnerabilities
 STATEMENT: >>>
 The OEM shall have a vulnerability management process that includes steps to triage any found vulnerabilities and plan remediation.
 <<<
@@ -2041,6 +2110,7 @@ Vulnerability Management
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Analyze Code and Dependencies
 STATEMENT: >>>
 The OEM shall verify code and best practice standards prior to deployment including:
 
@@ -2073,6 +2143,7 @@ Vulnerability Management
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Prevent Malicious Code
 STATEMENT: >>>
 The OEM shall implement ongoing monitoring and protection against malicious code in production using a well governed process that addresses all entry and exit points in the system.
 <<<
@@ -2104,6 +2175,7 @@ Vulnerability Management
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Follow Secure Coding Standards
 STATEMENT: >>>
 The OEM shall verify code according to best-practice coding standards
 <<<
@@ -2129,6 +2201,7 @@ System and Information Integrity
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Monitor Security Advisories
 STATEMENT: >>>
 The OEM shall actively monitor resources such as NIST Common Vulnerabilities and Exposures (CVE), Bugtraq, for security alerts and advisories related to the telematics system’s components
 <<<
@@ -2153,6 +2226,7 @@ System and Information Integrity
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Notify Customers of Vulnerabilities
 STATEMENT: >>>
 The OEM shall notify their customers of any vulnerabilities discovered in the systems components via monitoring or vulnerability disclosure programs. The notification to customers will happen in a timely manner.
 <<<
@@ -2175,6 +2249,7 @@ Secure Software Development Lifecycle (SDLC)
 CRITICALITY: >>>
 Medium
 <<<
+TITLE: Meet Remediation Objectives
 STATEMENT: >>>
 Remediation SLA or objectives are defined and are adhered to by the security and development teams. Identified vulnerabilities are remediated or mitigated using suitable compensating controls
 <<<
@@ -2226,6 +2301,7 @@ Software Resiliency / Code Protections
 CRITICALITY: >>>
 Low
 <<<
+TITLE: Resist Software Reverse Engineering
 STATEMENT: >>>
 The OEM’s software will have software resiliency measures included that will slow the progress of tampering and reverse engineering efforts.
 <<<
@@ -2287,6 +2363,7 @@ System and Information Integrity
 CRITICALITY: >>>
 Low
 <<<
+TITLE: Share Cybersecurity Information
 STATEMENT: >>>
 The OEM shall participate in a cybersecurity information sharing and analysis group in the heavy vehicle industry
 <<<
