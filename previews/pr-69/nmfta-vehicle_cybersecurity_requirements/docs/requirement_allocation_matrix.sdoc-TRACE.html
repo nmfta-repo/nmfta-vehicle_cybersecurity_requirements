@@ -905,8 +905,8 @@
 
     
     <sdoc-anchor
-  id="8caea0e644eb417596faa085ca109914"
-  data-anchor="8caea0e644eb417596faa085ca109914"
+  id="d28fd77907ad461c85a499ff2c7e9ec3"
+  data-anchor="d28fd77907ad461c85a499ff2c7e9ec3"
   node-role="requirement"
   
   
@@ -959,13 +959,14 @@
   border-collapse: separate;
   border-spacing: 0;
   font-size: .78rem;
-  width: max-content;
-  min-width: 100%;
+  table-layout: fixed;
+  width: 100%;
+  min-width: 0;
 }
 .vcr-matrix th, .vcr-matrix td {
   border-right: 1px solid #d0d5dd;
   border-bottom: 1px solid #d0d5dd;
-  padding: .42rem .55rem;
+  padding: .42rem .3rem;
 }
 .vcr-matrix thead th {
   position: sticky;
@@ -978,15 +979,16 @@
 .vcr-matrix thead th:first-child {
   left: 0;
   z-index: 4;
-  min-width: 17rem;
+  width: 30%;
+  min-width: 0;
   text-align: left;
 }
 .vcr-matrix tbody th {
   position: sticky;
   left: 0;
   z-index: 2;
-  min-width: 17rem;
-  max-width: 28rem;
+  width: 30%;
+  min-width: 0;
   background: #fff;
   text-align: left;
 }
@@ -999,7 +1001,8 @@
   background-color: #fff7d6;
 }
 .vcr-allocation {
-  min-width: 3rem;
+  width: 7%;
+  min-width: 0;
   text-align: center;
 }
 .vcr-matrix-title {
@@ -1014,10 +1017,10 @@
 <div class="vcr-matrix-intro">
   <p>
     This generated matrix shows the current allocation of all 117 abstract
-    requirements to Classes 0 through 7. A blank cell means that the
-    requirement is not allocated to that class. A circle means that it is
-    allocated and its letter identifies the abstract requirement's
-    criticality.
+    requirements to Classes 0 through 7 and the concrete CLOUD and MOBILE
+    terminal classes. A blank cell means that the requirement is not
+    allocated to that terminal class. A circle means that it is allocated
+    and its letter identifies the abstract requirement's criticality.
   </p>
   <div class="vcr-matrix-legend"
        aria-label="Criticality legend">
@@ -1047,6 +1050,8 @@
      <th scope="col"><span title="Single-Segment High Risk">C5</span></th>
      <th scope="col"><span title="Single-Segment Medium Risk">C6</span></th>
      <th scope="col"><span title="Single-Segment Low Risk">C7</span></th>
+     <th scope="col"><span title="Cloud Service">CLOUD</span></th>
+     <th scope="col"><span title="MOBILE / PC Software">MOBILE</span></th>
       </tr>
     </thead>
     <tbody>
@@ -1055,8 +1060,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#AA-010">
             <code>AA-010</code>
           </a>
-          <span class="vcr-matrix-title">Audit and Accountability</span>
+          <span class="vcr-matrix-title">Record Security Logs</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
@@ -1087,8 +1098,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#AC-010">
             <code>AC-010</code>
           </a>
-          <span class="vcr-matrix-title">Protecting Data on Devices</span>
+          <span class="vcr-matrix-title">Separate Protected Data</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
@@ -1119,8 +1136,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#AC-020">
             <code>AC-020</code>
           </a>
-          <span class="vcr-matrix-title">Protecting Actions on Devices</span>
+          <span class="vcr-matrix-title">Enforce Least Privilege</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality high" title="High" aria-label="High">H</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality high" title="High" aria-label="High">H</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
         </td>
@@ -1151,8 +1174,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#AC-030">
             <code>AC-030</code>
           </a>
-          <span class="vcr-matrix-title">Access Control</span>
+          <span class="vcr-matrix-title">Require Cryptographic Authentication</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality high" title="High" aria-label="High">H</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality high" title="High" aria-label="High">H</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
         </td>
@@ -1183,8 +1212,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#AC-040">
             <code>AC-040</code>
           </a>
-          <span class="vcr-matrix-title">Access Control</span>
+          <span class="vcr-matrix-title">Document Unauthenticated Actions</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
@@ -1215,8 +1250,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#AC-041">
             <code>AC-041</code>
           </a>
-          <span class="vcr-matrix-title">Access Control</span>
+          <span class="vcr-matrix-title">Protect Device Identity</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
@@ -1247,8 +1288,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#AC-050">
             <code>AC-050</code>
           </a>
-          <span class="vcr-matrix-title">Access Control</span>
+          <span class="vcr-matrix-title">Document Remote Access</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
@@ -1279,7 +1326,7 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#AC-060">
             <code>AC-060</code>
           </a>
-          <span class="vcr-matrix-title">Access Control</span>
+          <span class="vcr-matrix-title">Inventory Wireless Interfaces</span>
         </th>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
@@ -1287,6 +1334,8 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
@@ -1299,7 +1348,7 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#AC-061">
             <code>AC-061</code>
           </a>
-          <span class="vcr-matrix-title">Access Control</span>
+          <span class="vcr-matrix-title">Secure Wi-Fi Authentication</span>
         </th>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
@@ -1307,6 +1356,8 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
@@ -1319,7 +1370,7 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#AC-062">
             <code>AC-062</code>
           </a>
-          <span class="vcr-matrix-title">Access Control</span>
+          <span class="vcr-matrix-title">Secure Bluetooth Pairing</span>
         </th>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
@@ -1327,6 +1378,8 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
@@ -1339,7 +1392,7 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#AC-063">
             <code>AC-063</code>
           </a>
-          <span class="vcr-matrix-title">Access Control</span>
+          <span class="vcr-matrix-title">Upgrade Wireless Security</span>
         </th>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
@@ -1347,6 +1400,8 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
@@ -1359,7 +1414,7 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#AC-070">
             <code>AC-070</code>
           </a>
-          <span class="vcr-matrix-title">Identification and Authentication</span>
+          <span class="vcr-matrix-title">Limit Authentication Attempts</span>
         </th>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
@@ -1385,13 +1440,17 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
       </tr>
       <tr data-abstract-uid="AC-080">
         <th scope="row">
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#AC-080">
             <code>AC-080</code>
           </a>
-          <span class="vcr-matrix-title">Device-Local Authentication</span>
+          <span class="vcr-matrix-title">Use Unique Local Credentials</span>
         </th>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
@@ -1414,6 +1473,10 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
@@ -1423,8 +1486,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#CM-010">
             <code>CM-010</code>
           </a>
-          <span class="vcr-matrix-title">Protecting Actions on Devices</span>
+          <span class="vcr-matrix-title">Limit System Functionality</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
@@ -1455,8 +1524,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#CM-020">
             <code>CM-020</code>
           </a>
-          <span class="vcr-matrix-title">Configuration Management</span>
+          <span class="vcr-matrix-title">Protect Troubleshooting Services</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality high" title="High" aria-label="High">H</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality high" title="High" aria-label="High">H</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
         </td>
@@ -1487,8 +1562,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#CM-030">
             <code>CM-030</code>
           </a>
-          <span class="vcr-matrix-title">Configuration Management</span>
+          <span class="vcr-matrix-title">Disable Debug Interfaces</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality high" title="High" aria-label="High">H</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality high" title="High" aria-label="High">H</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
         </td>
@@ -1519,8 +1600,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#CM-040">
             <code>CM-040</code>
           </a>
-          <span class="vcr-matrix-title">Configuration Management</span>
+          <span class="vcr-matrix-title">Secure Default Configuration</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality high" title="High" aria-label="High">H</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality high" title="High" aria-label="High">H</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
         </td>
@@ -1551,8 +1638,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#IA-010">
             <code>IA-010</code>
           </a>
-          <span class="vcr-matrix-title">Identification and Authentication</span>
+          <span class="vcr-matrix-title">Authenticate Remote Hosts</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
@@ -1583,7 +1676,7 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#IA-020">
             <code>IA-020</code>
           </a>
-          <span class="vcr-matrix-title">Identification and Authentication</span>
+          <span class="vcr-matrix-title">Protect Device Authenticators</span>
         </th>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
@@ -1609,14 +1702,22 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
       </tr>
       <tr data-abstract-uid="IA-030">
         <th scope="row">
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#IA-030">
             <code>IA-030</code>
           </a>
-          <span class="vcr-matrix-title">Identification and Authentication</span>
+          <span class="vcr-matrix-title">Use FIPS-Compliant Cryptography</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
@@ -1647,8 +1748,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#IR-010">
             <code>IR-010</code>
           </a>
-          <span class="vcr-matrix-title">Incidence Response</span>
+          <span class="vcr-matrix-title">Document Incident Response</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality high" title="High" aria-label="High">H</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality high" title="High" aria-label="High">H</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
         </td>
@@ -1679,8 +1786,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#M-010">
             <code>M-010</code>
           </a>
-          <span class="vcr-matrix-title">Maintenance</span>
+          <span class="vcr-matrix-title">Coordinate Component Changes</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
@@ -1711,7 +1824,7 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#M-020">
             <code>M-020</code>
           </a>
-          <span class="vcr-matrix-title">Maintenance</span>
+          <span class="vcr-matrix-title">Test Backup Restoration</span>
         </th>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
@@ -1737,13 +1850,17 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality high" title="High" aria-label="High">H</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
       </tr>
       <tr data-abstract-uid="M-030">
         <th scope="row">
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#M-030">
             <code>M-030</code>
           </a>
-          <span class="vcr-matrix-title">Disposal of Goods</span>
+          <span class="vcr-matrix-title">Establish Media Disposal Policy</span>
         </th>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
@@ -1769,13 +1886,17 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality high" title="High" aria-label="High">H</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
       </tr>
       <tr data-abstract-uid="M-031">
         <th scope="row">
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#M-031">
             <code>M-031</code>
           </a>
-          <span class="vcr-matrix-title">Disposal of Goods</span>
+          <span class="vcr-matrix-title">Sanitize Before Disposal</span>
         </th>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
@@ -1801,13 +1922,17 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
       </tr>
       <tr data-abstract-uid="M-032">
         <th scope="row">
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#M-032">
             <code>M-032</code>
           </a>
-          <span class="vcr-matrix-title">Disposal of Goods</span>
+          <span class="vcr-matrix-title">Use Approved Sanitization</span>
         </th>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality low" title="Low" aria-label="Low">L</span>
@@ -1833,13 +1958,17 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality low" title="Low" aria-label="Low">L</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality low" title="Low" aria-label="Low">L</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
       </tr>
       <tr data-abstract-uid="M-040">
         <th scope="row">
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#M-040">
             <code>M-040</code>
           </a>
-          <span class="vcr-matrix-title">Maintenance</span>
+          <span class="vcr-matrix-title">Provide Safety Overrides</span>
         </th>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-yes">
@@ -1863,13 +1992,15 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
       </tr>
       <tr data-abstract-uid="P-010">
         <th scope="row">
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#P-010">
             <code>P-010</code>
           </a>
-          <span class="vcr-matrix-title">Planning</span>
+          <span class="vcr-matrix-title">Maintain System Security Plan</span>
         </th>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
@@ -1895,13 +2026,17 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
       </tr>
       <tr data-abstract-uid="P-020">
         <th scope="row">
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#P-020">
             <code>P-020</code>
           </a>
-          <span class="vcr-matrix-title">Planning</span>
+          <span class="vcr-matrix-title">Document Security Architecture</span>
         </th>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
@@ -1927,13 +2062,17 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
       </tr>
       <tr data-abstract-uid="P-030">
         <th scope="row">
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#P-030">
             <code>P-030</code>
           </a>
-          <span class="vcr-matrix-title">Planning</span>
+          <span class="vcr-matrix-title">Provide Open Telematics API</span>
         </th>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
@@ -1942,6 +2081,10 @@
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality high" title="High" aria-label="High">H</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-no"></td>
       </tr>
       <tr data-abstract-uid="PS-010">
@@ -1949,8 +2092,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#PS-010">
             <code>PS-010</code>
           </a>
-          <span class="vcr-matrix-title">Personnel Security</span>
+          <span class="vcr-matrix-title">Maintain Personnel Security</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
@@ -1981,8 +2130,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#RA-010">
             <code>RA-010</code>
           </a>
-          <span class="vcr-matrix-title">Risk Assessment</span>
+          <span class="vcr-matrix-title">Perform Risk Assessments</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
@@ -2013,8 +2168,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#RA-020">
             <code>RA-020</code>
           </a>
-          <span class="vcr-matrix-title">Risk Assessment</span>
+          <span class="vcr-matrix-title">Apply Risk Findings</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
@@ -2045,8 +2206,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SAA-010">
             <code>SAA-010</code>
           </a>
-          <span class="vcr-matrix-title">Security Management</span>
+          <span class="vcr-matrix-title">Maintain Security Plan</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality high" title="High" aria-label="High">H</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality high" title="High" aria-label="High">H</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
         </td>
@@ -2077,8 +2244,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SAA-020">
             <code>SAA-020</code>
           </a>
-          <span class="vcr-matrix-title">Security Assessment and Authorization</span>
+          <span class="vcr-matrix-title">Conduct Penetration Testing</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality high" title="High" aria-label="High">H</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality high" title="High" aria-label="High">H</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
         </td>
@@ -2109,8 +2282,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SAA-030">
             <code>SAA-030</code>
           </a>
-          <span class="vcr-matrix-title">System and Service Acquisition</span>
+          <span class="vcr-matrix-title">Perform Security Testing</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
@@ -2141,8 +2320,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SAA-040">
             <code>SAA-040</code>
           </a>
-          <span class="vcr-matrix-title">System and Service Acquisition</span>
+          <span class="vcr-matrix-title">Assess Supplier Security</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality low" title="Low" aria-label="Low">L</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality low" title="Low" aria-label="Low">L</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality low" title="Low" aria-label="Low">L</span>
         </td>
@@ -2173,8 +2358,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SAA-050">
             <code>SAA-050</code>
           </a>
-          <span class="vcr-matrix-title">Security Management</span>
+          <span class="vcr-matrix-title">Manage Cryptographic Keys</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality high" title="High" aria-label="High">H</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality high" title="High" aria-label="High">H</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
         </td>
@@ -2205,8 +2396,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SCP-010">
             <code>SCP-010</code>
           </a>
-          <span class="vcr-matrix-title">Protecting Communications paths for systems</span>
+          <span class="vcr-matrix-title">Protect External Communications</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality high" title="High" aria-label="High">H</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality high" title="High" aria-label="High">H</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
         </td>
@@ -2237,8 +2434,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SCP-011">
             <code>SCP-011</code>
           </a>
-          <span class="vcr-matrix-title">Protecting Communication paths for systems</span>
+          <span class="vcr-matrix-title">Use Unique Communication Secrets</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
@@ -2269,8 +2472,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SCP-020">
             <code>SCP-020</code>
           </a>
-          <span class="vcr-matrix-title">Protecting Data on Devices</span>
+          <span class="vcr-matrix-title">Protect Data at Rest</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality high" title="High" aria-label="High">H</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality high" title="High" aria-label="High">H</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
         </td>
@@ -2301,8 +2510,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SCP-030">
             <code>SCP-030</code>
           </a>
-          <span class="vcr-matrix-title">Protecting Data on Devices</span>
+          <span class="vcr-matrix-title">Document Data Protection</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
@@ -2333,8 +2548,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SCP-040">
             <code>SCP-040</code>
           </a>
-          <span class="vcr-matrix-title">Protecting Data on Devices</span>
+          <span class="vcr-matrix-title">Protect Storage Keys</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
@@ -2365,7 +2586,7 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SCP-050">
             <code>SCP-050</code>
           </a>
-          <span class="vcr-matrix-title">Protecting Data in the Backend</span>
+          <span class="vcr-matrix-title">Isolate Customer Data</span>
         </th>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
@@ -2374,6 +2595,10 @@
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality high" title="High" aria-label="High">H</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-no"></td>
       </tr>
       <tr data-abstract-uid="SCP-060">
@@ -2381,7 +2606,7 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SCP-060">
             <code>SCP-060</code>
           </a>
-          <span class="vcr-matrix-title">Protecting Vehicle Network Escalation from Devices</span>
+          <span class="vcr-matrix-title">Limit Vehicle Network Commands</span>
         </th>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
@@ -2395,6 +2620,8 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
@@ -2405,7 +2632,7 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SCP-090">
             <code>SCP-090</code>
           </a>
-          <span class="vcr-matrix-title">System and Communication Protocols</span>
+          <span class="vcr-matrix-title">Protect Remote Sessions</span>
         </th>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
@@ -2417,14 +2644,26 @@
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality high" title="High" aria-label="High">H</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality high" title="High" aria-label="High">H</span>
+        </td>
       </tr>
       <tr data-abstract-uid="SCP-091">
         <th scope="row">
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SCP-091">
             <code>SCP-091</code>
           </a>
-          <span class="vcr-matrix-title">System and Communication Protocols</span>
+          <span class="vcr-matrix-title">Validate Certificate Trust</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
@@ -2481,14 +2720,26 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality high" title="High" aria-label="High">H</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality high" title="High" aria-label="High">H</span>
+        </td>
       </tr>
       <tr data-abstract-uid="SCP-092">
         <th scope="row">
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SCP-092">
             <code>SCP-092</code>
           </a>
-          <span class="vcr-matrix-title">System and Communication Protocols</span>
+          <span class="vcr-matrix-title">Limit Session Inactivity</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
@@ -2519,8 +2770,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SCP-100">
             <code>SCP-100</code>
           </a>
-          <span class="vcr-matrix-title">System and Communication Protocols</span>
+          <span class="vcr-matrix-title">Isolate Execution Domains</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
@@ -2551,7 +2808,7 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SCP-110">
             <code>SCP-110</code>
           </a>
-          <span class="vcr-matrix-title">System and Communication Protocols</span>
+          <span class="vcr-matrix-title">Enable Secure Data Export</span>
         </th>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
@@ -2577,14 +2834,24 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality high" title="High" aria-label="High">H</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
       </tr>
       <tr data-abstract-uid="SCP-120">
         <th scope="row">
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SCP-120">
             <code>SCP-120</code>
           </a>
-          <span class="vcr-matrix-title">Unique API Keys and API Passwords</span>
+          <span class="vcr-matrix-title">Prevent Shared Credentials</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
@@ -2615,8 +2882,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SCP-130">
             <code>SCP-130</code>
           </a>
-          <span class="vcr-matrix-title">System and Communication Protocols</span>
+          <span class="vcr-matrix-title">Limit Deprecated Protocols</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
@@ -2647,8 +2920,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SCP-140">
             <code>SCP-140</code>
           </a>
-          <span class="vcr-matrix-title">Protecting Data on Devices</span>
+          <span class="vcr-matrix-title">Prevent Authentication Brute Force</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality low" title="Low" aria-label="Low">L</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality low" title="Low" aria-label="Low">L</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality low" title="Low" aria-label="Low">L</span>
         </td>
@@ -2679,8 +2958,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SII-010">
             <code>SII-010</code>
           </a>
-          <span class="vcr-matrix-title">Protecting Firmware on Devices</span>
+          <span class="vcr-matrix-title">Remediate System Flaws</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality high" title="High" aria-label="High">H</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality high" title="High" aria-label="High">H</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
         </td>
@@ -2711,8 +2996,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SII-011">
             <code>SII-011</code>
           </a>
-          <span class="vcr-matrix-title">Protecting Firmware on Devices</span>
+          <span class="vcr-matrix-title">Secure Over-the-Air Updates</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
@@ -2743,8 +3034,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SII-020">
             <code>SII-020</code>
           </a>
-          <span class="vcr-matrix-title">Protecting Firmware on Devices</span>
+          <span class="vcr-matrix-title">Mitigate Vulnerabilities</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
@@ -2775,8 +3072,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SII-021">
             <code>SII-021</code>
           </a>
-          <span class="vcr-matrix-title">Protecting Firmware on Devices</span>
+          <span class="vcr-matrix-title">Meet Remediation Timelines</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
@@ -2807,7 +3110,7 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SII-030">
             <code>SII-030</code>
           </a>
-          <span class="vcr-matrix-title">Protecting Firmware on Devices</span>
+          <span class="vcr-matrix-title">Require Signed Software</span>
         </th>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
@@ -2830,6 +3133,10 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
@@ -2839,7 +3146,7 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SII-040">
             <code>SII-040</code>
           </a>
-          <span class="vcr-matrix-title">Protecting Firmware on Devices</span>
+          <span class="vcr-matrix-title">Verify Secure Boot</span>
         </th>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
@@ -2865,13 +3172,15 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
       </tr>
       <tr data-abstract-uid="SII-041">
         <th scope="row">
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SII-041">
             <code>SII-041</code>
           </a>
-          <span class="vcr-matrix-title">Protecting Firmware on Devices</span>
+          <span class="vcr-matrix-title">Require Hardware Root of Trust</span>
         </th>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
@@ -2897,13 +3206,15 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
       </tr>
       <tr data-abstract-uid="SII-060">
         <th scope="row">
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SII-060">
             <code>SII-060</code>
           </a>
-          <span class="vcr-matrix-title">Protecting Firmware on Devices</span>
+          <span class="vcr-matrix-title">Verify Device Firmware</span>
         </th>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality low" title="Low" aria-label="Low">L</span>
@@ -2929,14 +3240,22 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality low" title="Low" aria-label="Low">L</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
       </tr>
       <tr data-abstract-uid="SII-070">
         <th scope="row">
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SII-070">
             <code>SII-070</code>
           </a>
-          <span class="vcr-matrix-title">Protecting Firmware on Devices</span>
+          <span class="vcr-matrix-title">Enable Code Safety Features</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality high" title="High" aria-label="High">H</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality high" title="High" aria-label="High">H</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
         </td>
@@ -2967,8 +3286,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SII-071">
             <code>SII-071</code>
           </a>
-          <span class="vcr-matrix-title">Protecting Firmware on Devices</span>
+          <span class="vcr-matrix-title">Sanitize Untrusted Inputs</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
@@ -2999,8 +3324,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SII-080">
             <code>SII-080</code>
           </a>
-          <span class="vcr-matrix-title">Protecting Firmware on Devices</span>
+          <span class="vcr-matrix-title">Fail Secure</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
@@ -3031,8 +3362,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SII-081">
             <code>SII-081</code>
           </a>
-          <span class="vcr-matrix-title">Protecting Firmware on Devices</span>
+          <span class="vcr-matrix-title">Protect Runtime Code</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality low" title="Low" aria-label="Low">L</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality low" title="Low" aria-label="Low">L</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality low" title="Low" aria-label="Low">L</span>
         </td>
@@ -3063,8 +3400,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SII-090">
             <code>SII-090</code>
           </a>
-          <span class="vcr-matrix-title">Vulnerability Management</span>
+          <span class="vcr-matrix-title">Support Responsible Disclosure</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
@@ -3095,8 +3438,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SII-100">
             <code>SII-100</code>
           </a>
-          <span class="vcr-matrix-title">Incident Response</span>
+          <span class="vcr-matrix-title">Monitor Unauthorized Activity</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality high" title="High" aria-label="High">H</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality high" title="High" aria-label="High">H</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
         </td>
@@ -3127,7 +3476,7 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SII-110">
             <code>SII-110</code>
           </a>
-          <span class="vcr-matrix-title">Vulnerability Management</span>
+          <span class="vcr-matrix-title">Scan Operating Environment</span>
         </th>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
@@ -3153,14 +3502,24 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
       </tr>
       <tr data-abstract-uid="SII-120">
         <th scope="row">
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SII-120">
             <code>SII-120</code>
           </a>
-          <span class="vcr-matrix-title">Vulnerability Management</span>
+          <span class="vcr-matrix-title">Manage Vulnerabilities</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality low" title="Low" aria-label="Low">L</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality low" title="Low" aria-label="Low">L</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality low" title="Low" aria-label="Low">L</span>
         </td>
@@ -3191,8 +3550,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SII-130">
             <code>SII-130</code>
           </a>
-          <span class="vcr-matrix-title">Vulnerability Management</span>
+          <span class="vcr-matrix-title">Analyze Code and Dependencies</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
@@ -3223,8 +3588,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SII-140">
             <code>SII-140</code>
           </a>
-          <span class="vcr-matrix-title">Vulnerability Management</span>
+          <span class="vcr-matrix-title">Prevent Malicious Code</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
@@ -3255,8 +3626,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SII-150">
             <code>SII-150</code>
           </a>
-          <span class="vcr-matrix-title">Vulnerability Management</span>
+          <span class="vcr-matrix-title">Follow Secure Coding Standards</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
@@ -3287,8 +3664,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SII-170">
             <code>SII-170</code>
           </a>
-          <span class="vcr-matrix-title">System and Information Integrity</span>
+          <span class="vcr-matrix-title">Monitor Security Advisories</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
@@ -3319,8 +3702,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SII-171">
             <code>SII-171</code>
           </a>
-          <span class="vcr-matrix-title">System and Information Integrity</span>
+          <span class="vcr-matrix-title">Notify Customers of Vulnerabilities</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
@@ -3351,8 +3740,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SII-180">
             <code>SII-180</code>
           </a>
-          <span class="vcr-matrix-title">Secure Software Development Lifecycle (SDLC)</span>
+          <span class="vcr-matrix-title">Meet Remediation Objectives</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
@@ -3383,8 +3778,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SII-190">
             <code>SII-190</code>
           </a>
-          <span class="vcr-matrix-title">Software Resiliency / Code Protections</span>
+          <span class="vcr-matrix-title">Resist Software Reverse Engineering</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality low" title="Low" aria-label="Low">L</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality low" title="Low" aria-label="Low">L</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality low" title="Low" aria-label="Low">L</span>
         </td>
@@ -3415,8 +3816,14 @@
           <a href="../requirements/all_common/baseline_ecu.sdoc.html#SII-200">
             <code>SII-200</code>
           </a>
-          <span class="vcr-matrix-title">System and Information Integrity</span>
+          <span class="vcr-matrix-title">Share Cybersecurity Information</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality low" title="Low" aria-label="Low">L</span>
+        </td>
+        <td class="vcr-allocation vcr-allocation-yes">
+          <span class="vcr-criticality low" title="Low" aria-label="Low">L</span>
+        </td>
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality low" title="Low" aria-label="Low">L</span>
         </td>
@@ -3473,6 +3880,8 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
       </tr>
       <tr data-abstract-uid="RB-010">
         <th scope="row">
@@ -3505,6 +3914,8 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
       </tr>
       <tr data-abstract-uid="SPL-010">
         <th scope="row">
@@ -3537,6 +3948,8 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
       </tr>
       <tr data-abstract-uid="SPL-010a">
         <th scope="row">
@@ -3553,6 +3966,8 @@
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
       </tr>
       <tr data-abstract-uid="SPL-010b">
         <th scope="row">
@@ -3561,6 +3976,8 @@
           </a>
           <span class="vcr-matrix-title">Formally Verified Programming</span>
         </th>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
@@ -3587,6 +4004,8 @@
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
       </tr>
       <tr data-abstract-uid="AGW-S-001">
         <th scope="row">
@@ -3600,6 +4019,8 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
@@ -3623,6 +4044,8 @@
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
       </tr>
       <tr data-abstract-uid="AGW-S-003">
         <th scope="row">
@@ -3636,6 +4059,8 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
@@ -3659,6 +4084,8 @@
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
       </tr>
       <tr data-abstract-uid="AGW-S-005">
         <th scope="row">
@@ -3672,6 +4099,8 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
@@ -3695,6 +4124,8 @@
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
       </tr>
       <tr data-abstract-uid="AGW-S-007">
         <th scope="row">
@@ -3708,6 +4139,8 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
@@ -3731,6 +4164,8 @@
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
       </tr>
       <tr data-abstract-uid="AGW-S-009">
         <th scope="row">
@@ -3744,6 +4179,8 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
@@ -3767,6 +4204,8 @@
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
       </tr>
       <tr data-abstract-uid="AGW-S-011">
         <th scope="row">
@@ -3780,6 +4219,8 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
@@ -3803,6 +4244,8 @@
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
       </tr>
       <tr data-abstract-uid="CGW-S-005a">
         <th scope="row">
@@ -3816,6 +4259,8 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
@@ -3839,6 +4284,8 @@
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
       </tr>
       <tr data-abstract-uid="CGW-S-005c">
         <th scope="row">
@@ -3852,6 +4299,8 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
@@ -3875,6 +4324,8 @@
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
       </tr>
       <tr data-abstract-uid="CGW-S-005e">
         <th scope="row">
@@ -3888,6 +4339,8 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
@@ -3911,6 +4364,8 @@
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
       </tr>
       <tr data-abstract-uid="CGW-S-007">
         <th scope="row">
@@ -3924,6 +4379,8 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
@@ -3947,6 +4404,8 @@
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
       </tr>
       <tr data-abstract-uid="CGW-S-008b">
         <th scope="row">
@@ -3960,6 +4419,8 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
@@ -3983,6 +4444,8 @@
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
       </tr>
       <tr data-abstract-uid="CGW-S-008d">
         <th scope="row">
@@ -3996,6 +4459,8 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
@@ -4019,6 +4484,8 @@
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
       </tr>
       <tr data-abstract-uid="CGW-S-013">
         <th scope="row">
@@ -4032,6 +4499,8 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality medium" title="Medium" aria-label="Medium">M</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
@@ -4055,6 +4524,8 @@
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
       </tr>
       <tr data-abstract-uid="J1939GW-S-029">
         <th scope="row">
@@ -4068,6 +4539,8 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
@@ -4091,6 +4564,8 @@
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
       </tr>
       <tr data-abstract-uid="NGW-S-001">
         <th scope="row">
@@ -4105,6 +4580,8 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
@@ -4127,6 +4604,8 @@
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
       </tr>
       <tr data-abstract-uid="NGW-S-003">
         <th scope="row">
@@ -4141,6 +4620,8 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
@@ -4163,6 +4644,8 @@
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
       </tr>
       <tr data-abstract-uid="NGW-S-005">
         <th scope="row">
@@ -4177,6 +4660,8 @@
         <td class="vcr-allocation vcr-allocation-yes">
           <span class="vcr-criticality high" title="High" aria-label="High">H</span>
         </td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
+        <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
         <td class="vcr-allocation vcr-allocation-no"></td>
