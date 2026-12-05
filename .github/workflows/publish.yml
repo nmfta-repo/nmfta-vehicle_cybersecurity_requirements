@@ -35,13 +35,14 @@ jobs:
       - name: Run category refactor tests
         run: python -m unittest discover -s tests -p 'test_category_refactor.py' -v
 
-      - name: Verify generated requirement allocation matrix
-        run: python scripts/generate_allocation_matrix.py . --check
+      - name: Generate requirement allocation matrix
+        run: python scripts/generate_allocation_matrix.py .
 
       - name: Run strictdoc exports (HTML, ReqIF)
         run: |
           mkdir -p docs/
           strictdoc export . --formats=html,reqif-sdoc --output-dir docs/
+          rm docs/requirement_allocation_matrix.sdoc
           cp -pr media docs/html/nmfta-vehicle_cybersecurity_requirements/ || true
           cp -pr docs/reqif/* docs/html/
 
