@@ -7,49 +7,49 @@ window.StrictDoc.project.map = {
 
   {"_LINK":"None-Vehicle-Cybersecurity-Requirements-Overview-and-General-Information" },
 
-  {"_LINK":"10275ed99ef64003ac311ba9e698e3c5" },
+  {"_LINK":"ffd8d0efc5cc4369a79422560072d747" },
 
   {"_LINK":"1-Preface-and-Disclaimer-of-Liability" },
 
-  {"_LINK":"42f619d18f624cf8b5096a8ba4841c3f" },
+  {"_LINK":"348c68ad09f445779570b2a9bcc56ebd" },
 
   {"_LINK":"2-Glossary-and-List-of-Abbreviations" },
 
-  {"_LINK":"45d55351388d4db485b47388ab741838" },
+  {"_LINK":"38f2eef784334f7e9ceaa2e142d2374d" },
 
   {"_LINK":"3-Terms-and-Definitions" },
 
-  {"_LINK":"31ba46c48eff4ce0b38b597ca9279de8" },
+  {"_LINK":"0bfa81557e15406fabcbc6a0df03ccde" },
 
   {"_LINK":"4-Requirements-Structure-in-This-Document" },
 
-  {"_LINK":"b5904a879a5a4ab2b188cf7ec88c3159" },
+  {"_LINK":"4ce3cd382c354349b6f116187901cdd8" },
 
   {"_LINK":"5-Purpose-Architectural-Scope" },
 
-  {"_LINK":"39633df06b554a68a8dcb2f55cae98fc" },
+  {"_LINK":"59083371f60d453eaa8152160dce097f" },
 
   {"_LINK":"6-Device-Classes-and-Classification-Heuristics" },
 
-  {"_LINK":"a10434d7615f4d6ca59c35691dfdd1e4" },
+  {"_LINK":"ee462a240ade456491c61f92b340b341" },
 
   {"_LINK":"7-Telematics-Systems-in-Commercial-Fleets-Special-Handling-Evaluation-Guidance" },
 
-  {"_LINK":"4002d883d24744909c1c5a2eb41f1be6" },
+  {"_LINK":"f874c7de0a344fc8881bc40ddccbd739" },
 
   {"_LINK":"8-Requirements-Structure-and-Options-Handling-CONTAINS_OPTIONS" },
 
-  {"_LINK":"30380e997d684cf2a8bb48038d70cac2" },
+  {"_LINK":"0803fd604d554c76a507ae0eb9d86929" },
 
   {"_LINK":"9-Acknowledgements" },
 
-  {"_LINK":"8d25153ca89e41afb989c9ccc08d0e29" }, ],
+  {"_LINK":"a2819266ca9743c7aee71f581ea89132" }, ],
  "nmfta-vehicle_cybersecurity_requirements/docs/requirement_allocation_matrix.sdoc.html": [
 
 
   {"_LINK":"None-Requirement-Allocation-Matrix" },
 
-  {"_LINK":"bfc38c345a39431bbe29c80ea9a2b767" }, ],
+  {"_LINK":"4afa25fce6fd4b7b881114b34640deee" }, ],
  "nmfta-vehicle_cybersecurity_requirements/requirements/all_common/baseline_ecu.sdoc.html": [
 
 
@@ -57,7 +57,7 @@ window.StrictDoc.project.map = {
 
   {"_LINK":"1-Baseline-Security-Requirements" },
 
-  {"_LINK":"24af0a6672e44f318cefe55b2a6ac5dc" },
+  {"_LINK":"db7dc72593cd441e9d82dc260dbf451b" },
 
   {"UID":"AA-010","_LINK":"AA-010" },
 
@@ -229,11 +229,11 @@ window.StrictDoc.project.map = {
 
   {"_LINK":"None-Vehicle-Network-Gateway-Security-Requirements" },
 
-  {"_LINK":"659c26709808413b8539527ccef7c227" },
+  {"_LINK":"73ade78f6f294c088cf5eda954810cc8" },
 
   {"_LINK":"1-Security-Requirements-for-Abstract-Boundary-Gateways" },
 
-  {"_LINK":"b101264139414497832d2b263956649e" },
+  {"_LINK":"3a543a5e58494373be3fefb9286d8b61" },
 
   {"UID":"AGW-S-000","_LINK":"AGW-S-000" },
 
@@ -261,13 +261,13 @@ window.StrictDoc.project.map = {
 
   {"_LINK":"1.13-Security-Requirements-for-CAN-Gateways" },
 
-  {"_LINK":"a79d26c99dfa402f925a23b442aa13ee" },
+  {"_LINK":"36e90001bfa1422596b079a096336178" },
 
   {"UID":"CGW-S-001","_LINK":"CGW-S-001" },
 
   {"_LINK":"1.13.2-Preserves-Atomic-Multicast-CGW-S-005-Series" },
 
-  {"_LINK":"e1390c6d3e424c73bad14139010bae5d" },
+  {"_LINK":"be9fddc2cfbf4f8f974b9b06df8e35b1" },
 
   {"UID":"CGW-S-005a","_LINK":"CGW-S-005a" },
 
@@ -287,7 +287,7 @@ window.StrictDoc.project.map = {
 
   {"_LINK":"1.13.3.3-Prevents-CAN-Protocol-Attacks-CGW-S-008-Series" },
 
-  {"_LINK":"abeee8f7bdcf4567ae27fa96ba69bb57" },
+  {"_LINK":"80b2f8bbc155429d8b20bd5f16354660" },
 
   {"UID":"CGW-S-008a","_LINK":"CGW-S-008a" },
 
@@ -303,7 +303,7 @@ window.StrictDoc.project.map = {
 
   {"_LINK":"1.14-Security-Requirements-for-J1939-Gateways" },
 
-  {"_LINK":"4f6726716f7249e6b17558d040624b48" },
+  {"_LINK":"38ab2c9290f848e4ad04ee7db89da939" },
 
   {"UID":"J1939GW-S-039","_LINK":"J1939GW-S-039" },
 
@@ -313,7 +313,7 @@ window.StrictDoc.project.map = {
 
   {"_LINK":"2-Security-Requirements-for-Abstract-Boundary-Potential-Pivots" },
 
-  {"_LINK":"820bb27591f945058c1fabdbacc7c1a1" },
+  {"_LINK":"f4513294d100431ab58f5e8a1168154a" },
 
   {"UID":"NGW-S-001","_LINK":"NGW-S-001" },
 
@@ -331,7 +331,7 @@ window.StrictDoc.project.map = {
 
   {"_LINK":"None-Class-0-Telematics-Security-Requirements" },
 
-  {"_LINK":"7d2f2609233c4e3089f1d332ad6b3603" },
+  {"_LINK":"2c5604a966354de4933953ca8edd3936" },
 
   {"_LINK":"1-Wireless-Connectivity-Security-Requirements-Applicability" },
 
@@ -459,7 +459,7 @@ window.StrictDoc.project.map = {
 
   {"UID":"C0-SCP-100","_LINK":"C0-SCP-100" },
 
-  {"_LINK":"80b891fbc5754b528e334b13f576c2f6" },
+  {"_LINK":"b52403fc3fce4d929198a77074c50704" },
 
   {"UID":"C0-AA-010","_LINK":"C0-AA-010" },
 
@@ -497,7 +497,7 @@ window.StrictDoc.project.map = {
 
   {"_LINK":"None-Class-1-Multi-Segment-with-Wireless-Security-Requirements" },
 
-  {"_LINK":"3ea788b825ef4a55ae027778cafcde1e" },
+  {"_LINK":"c92aee595879412ba85a6fb7d784361e" },
 
   {"_LINK":"1-Baseline-Security-Requirements-Applicability" },
 
@@ -661,7 +661,7 @@ window.StrictDoc.project.map = {
 
   {"_LINK":"None-Class-2-Vehicle-Gateway-Security-Requirements" },
 
-  {"_LINK":"eff50ee377b944b3a82cb04c3333ac4e" },
+  {"_LINK":"f546d4379f0944759a6cff07464f4fb6" },
 
   {"_LINK":"1-Baseline-Security-Requirements-Applicability" },
 
@@ -877,7 +877,7 @@ window.StrictDoc.project.map = {
 
   {"_LINK":"None-Class-3-Multi-Segment-with-Untrusted-Wired-Connection-Security-Requirements" },
 
-  {"_LINK":"55ba9384c57a447394f8f09db69ad9d6" },
+  {"_LINK":"6387c0233c4247c38eae5dbd8b9357cc" },
 
   {"_LINK":"1-Baseline-Security-Requirements-Applicability" },
 
@@ -1029,7 +1029,7 @@ window.StrictDoc.project.map = {
 
   {"UID":"C3-SPL-010","_LINK":"C3-SPL-010" },
 
-  {"_LINK":"5a6f3b251b934bc3ab2f83a79e8e21e8" },
+  {"_LINK":"c94580ceb50c4ed4824bbd32a03b05d8" },
 
   {"UID":"C3-NGW-S-001","_LINK":"C3-NGW-S-001" },
 
@@ -1045,7 +1045,7 @@ window.StrictDoc.project.map = {
 
   {"_LINK":"None-Class-4-Multi-Segment-Security-Requirements" },
 
-  {"_LINK":"abbc43173b954884b1d1ce6eef160334" },
+  {"_LINK":"ef8cda81e7f545f5ae9cf2d87e8f7d12" },
 
   {"_LINK":"1-Baseline-Security-Requirements-Applicability" },
 
@@ -1199,7 +1199,7 @@ window.StrictDoc.project.map = {
 
   {"_LINK":"None-Class-5-Single-Segment-High-Risk-Security-Requirements" },
 
-  {"_LINK":"a51c48ea586f4c6f825ea57586c13c59" },
+  {"_LINK":"b0d278c90e224414aa05afdf24000ed7" },
 
   {"_LINK":"1-Baseline-Security-Requirements-Applicability" },
 
@@ -1353,7 +1353,7 @@ window.StrictDoc.project.map = {
 
   {"_LINK":"None-Class-6-Single-Segment-Medium-Risk-Security-Requirements" },
 
-  {"_LINK":"bb208579e6b2438ba2e975e9293e10e7" },
+  {"_LINK":"1794eb60cbc146ea8f127308d4e90619" },
 
   {"_LINK":"1-Baseline-Security-Requirements-Applicability" },
 
@@ -1507,7 +1507,7 @@ window.StrictDoc.project.map = {
 
   {"_LINK":"None-Class-7-Single-Segment-Low-Risk-Security-Requirements" },
 
-  {"_LINK":"131a070c15d94c5a978216ff812cf2b6" },
+  {"_LINK":"95d84d36354746c1be477044609184bc" },
 
   {"_LINK":"1-Baseline-Security-Requirements-Applicability" },
 
@@ -1661,7 +1661,7 @@ window.StrictDoc.project.map = {
 
   {"_LINK":"None-CLOUD-Service-Security-Requirements" },
 
-  {"_LINK":"8436b5ea745e4df795b5a6e5d096902e" },
+  {"_LINK":"1636c5640aae4315a960a16f65359e2b" },
 
   {"UID":"CLOUD-AA-010","_LINK":"CLOUD-AA-010" },
 
@@ -1799,7 +1799,7 @@ window.StrictDoc.project.map = {
 
   {"_LINK":"None-MOBILE-PC-Software-Security-Requirements" },
 
-  {"_LINK":"146668b40d464558a849c1c769872057" },
+  {"_LINK":"a9fc5fc1d05f4fcda48e596b03a31a3e" },
 
   {"UID":"MOBILE-AC-010","_LINK":"MOBILE-AC-010" },
 
