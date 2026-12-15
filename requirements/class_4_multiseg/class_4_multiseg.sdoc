@@ -480,15 +480,27 @@ RELATIONS:
   ROLE: Refines
 
 [REQUIREMENT]
-UID: C4-SCP-090
+UID: C4-SCP-050
 STATUS: Draft
 TAGS: NEEDS_WORKING_GROUP_REVIEW
 STATEMENT: >>>
-Class 4 devices SHALL satisfy baseline requirement SCP-090.
+Class 4 devices SHALL satisfy baseline requirement SCP-050.
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: SCP-090
+  VALUE: SCP-050
+  ROLE: Refines
+
+[REQUIREMENT]
+UID: C4-SCP-060
+STATUS: Draft
+TAGS: NEEDS_WORKING_GROUP_REVIEW
+STATEMENT: >>>
+Class 4 devices SHALL satisfy baseline requirement SCP-060.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SCP-060
   ROLE: Refines
 
 [REQUIREMENT]
@@ -513,6 +525,18 @@ Class 4 devices SHALL satisfy baseline requirement SCP-092.
 RELATIONS:
 - TYPE: Parent
   VALUE: SCP-092
+  ROLE: Refines
+
+[REQUIREMENT]
+UID: C4-SCP-094
+STATUS: Draft
+TAGS: NEEDS_WORKING_GROUP_REVIEW
+STATEMENT: >>>
+Class 4 devices SHALL satisfy baseline requirement SCP-094.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SCP-094
   ROLE: Refines
 
 [REQUIREMENT]
