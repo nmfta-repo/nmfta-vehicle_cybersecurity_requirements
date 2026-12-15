@@ -914,6 +914,7 @@ TITLE: Gateway Security Controls Applicability
 
 [REQUIREMENT]
 UID: C2-AGW-S-000
+TITLE: Protect Boundary Gateway Configuration
 STATEMENT: >>>
 Class 2 devices that perform Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement AGW-S-000.
 <<<
@@ -924,6 +925,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: C2-AGW-S-001
+TITLE: Gate Boundary Gateway OTA
 STATEMENT: >>>
 Class 2 devices that perform Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement AGW-S-001.
 <<<
@@ -934,6 +936,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: C2-AGW-S-002
+TITLE: Prevent Boundary Gateway DoS
 STATEMENT: >>>
 Class 2 devices that perform Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement AGW-S-002.
 <<<
@@ -944,6 +947,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: C2-AGW-S-003
+TITLE: Prevent Boundary Gateway Spoofing
 STATEMENT: >>>
 Class 2 devices that perform Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement AGW-S-003.
 <<<
@@ -954,6 +958,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: C2-AGW-S-004
+TITLE: Prevent Boundary Gateway Exfiltration
 STATEMENT: >>>
 Class 2 devices that perform Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement AGW-S-004.
 <<<
@@ -964,6 +969,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: C2-AGW-S-005
+TITLE: Limit Boundary Gateway Elevation
 STATEMENT: >>>
 Class 2 devices that perform Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement AGW-S-005.
 <<<
@@ -974,6 +980,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: C2-AGW-S-006
+TITLE: Preserve Boundary Gateway Data
 STATEMENT: >>>
 Class 2 devices that perform Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement AGW-S-006.
 <<<
@@ -984,6 +991,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: C2-AGW-S-007
+TITLE: Preserve Boundary Gateway Operation
 STATEMENT: >>>
 Class 2 devices that perform Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement AGW-S-007.
 <<<
@@ -994,6 +1002,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: C2-AGW-S-008
+TITLE: Assure Boundary Gateway Security
 STATEMENT: >>>
 Class 2 devices that perform Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement AGW-S-008.
 <<<
@@ -1004,6 +1013,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: C2-AGW-S-009
+TITLE: Preserve Boundary Gateway Performance
 STATEMENT: >>>
 Class 2 devices that perform Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement AGW-S-009.
 <<<
@@ -1014,6 +1024,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: C2-AGW-S-010
+TITLE: Enforce Boundary Gateway Mode Switch
 STATEMENT: >>>
 Class 2 devices that perform Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement AGW-S-010.
 <<<
@@ -1024,6 +1035,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: C2-AGW-S-011
+TITLE: Indicate Boundary Gateway Mode
 STATEMENT: >>>
 Class 2 devices that perform Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement AGW-S-011.
 <<<
@@ -1034,6 +1046,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: C2-CGW-S-001
+TITLE: Preserve CAN Gateway Performance
 STATEMENT: >>>
 Class 2 devices that perform CAN Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement CGW-S-001.
 <<<
@@ -1044,6 +1057,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: C2-CGW-S-005a
+TITLE: Preserve CAN Frames
 STATEMENT: >>>
 Class 2 devices that perform CAN Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement CGW-S-005a.
 <<<
@@ -1054,6 +1068,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: C2-CGW-S-005b
+TITLE: Prevent CAN Priority Inversion
 STATEMENT: >>>
 Class 2 devices that perform CAN Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement CGW-S-005b.
 <<<
@@ -1064,6 +1079,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: C2-CGW-S-005c
+TITLE: Preserve CAN Ordering
 STATEMENT: >>>
 Class 2 devices that perform CAN Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement CGW-S-005c.
 <<<
@@ -1074,6 +1090,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: C2-CGW-S-005d
+TITLE: Preserve CAN FIFO Priority
 STATEMENT: >>>
 Class 2 devices that perform CAN Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement CGW-S-005d.
 <<<
@@ -1084,6 +1101,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: C2-CGW-S-005e
+TITLE: Preserve CAN Jitter
 STATEMENT: >>>
 Class 2 devices that perform CAN Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement CGW-S-005e.
 <<<
@@ -1094,6 +1112,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: C2-CGW-S-006
+TITLE: Prevent CAN Bus Flooding
 STATEMENT: >>>
 Class 2 devices that perform CAN Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement CGW-S-006.
 <<<
@@ -1104,6 +1123,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: C2-CGW-S-007
+TITLE: Prevent CAN Frame Spoofing
 STATEMENT: >>>
 Class 2 devices that perform CAN Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement CGW-S-007.
 <<<
@@ -1114,6 +1134,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: C2-CGW-S-008a
+TITLE: Prevent Adaptive CAN Spoofing
 STATEMENT: >>>
 Class 2 devices that perform CAN Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement CGW-S-008a.
 <<<
@@ -1124,6 +1145,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: C2-CGW-S-008b
+TITLE: Prevent CAN Error-Passive Attack
 STATEMENT: >>>
 Class 2 devices that perform CAN Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement CGW-S-008b.
 <<<
@@ -1134,6 +1156,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: C2-CGW-S-008c
+TITLE: Prevent CAN Double Receive Attack
 STATEMENT: >>>
 Class 2 devices that perform CAN Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement CGW-S-008c.
 <<<
@@ -1144,6 +1167,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: C2-CGW-S-008d
+TITLE: Prevent CAN Bus-Off Attack
 STATEMENT: >>>
 Class 2 devices that perform CAN Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement CGW-S-008d.
 <<<
@@ -1154,6 +1178,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: C2-CGW-S-008e
+TITLE: Prevent CAN Freeze Doom Loop
 STATEMENT: >>>
 Class 2 devices that perform CAN Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement CGW-S-008e.
 <<<
@@ -1164,6 +1189,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: C2-CGW-S-013
+TITLE: Prevent CAN Janus Attacks
 STATEMENT: >>>
 Class 2 devices that perform CAN Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement CGW-S-013.
 <<<
@@ -1174,6 +1200,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: C2-J1939GW-S-039
+TITLE: Prevent J1939 Address Spoofing
 STATEMENT: >>>
 Class 2 devices that perform J1939 Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement J1939GW-S-039.
 <<<
@@ -1184,6 +1211,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: C2-J1939GW-S-029
+TITLE: Prevent J1939 Address-Claim Attacks
 STATEMENT: >>>
 Class 2 devices that perform J1939 Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement J1939GW-S-029.
 <<<
@@ -1194,6 +1222,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: C2-J1939GW-S-089
+TITLE: Resist J1939 Address-Claim Attacks
 STATEMENT: >>>
 Class 2 devices that perform J1939 Boundary Gateway behaviors between an Untrustworthy Network Domain and a Trustworthy Network Domain SHALL satisfy requirement J1939GW-S-089.
 <<<
