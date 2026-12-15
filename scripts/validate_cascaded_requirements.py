@@ -3,17 +3,16 @@
 validate_cascaded_requirements.py
 
 Validates that:
-1. All 230 telematics requirements across the 4 TSRM components:
-   - Vehicle Connection Component (58 requirements)
-   - Connectivity / Communications Component (62 requirements)
+1. All 172 Class 0 connectivity and terminal-category requirements:
+   - Class 0 Connectivity / Communications (62 requirements)
    - Cloud Component (60 requirements)
-   - Mobile App Component (50 requirements)
-   cascade correctly in nmfta-vehicle_cybersecurity_requirements (Class 0 Telematics)
+   - Mobile App / PC Software (50 requirements)
+   cascade correctly in nmfta-vehicle_cybersecurity_requirements
    and have identical cascaded statement text and criticality to their ultimate
    parent requirements, parsed through StrictDoc.
 
 2. All 34 gateway security requirements (AGW-S-*, CGW-S-*, J1939GW-S-*, NGW-S-*)
-   in nmfta-vehicle_cybersecurity_requirements (requirements/common/vehicle_gateway_controls.sdoc
+   in nmfta-vehicle_cybersecurity_requirements (requirements/all_common/vehicle_gateway_controls.sdoc
    and Class 2 gateway specializations) have identical requirement statements,
    criticalities, titles, and verification criteria relative to the baseline reference.
 
@@ -197,19 +196,19 @@ class RequirementValidator:
 
         errors: List[str] = []
 
-        # 1. Validate Telematics (230 requirements)
-        print(f"Checking {len(telematics_baseline)} Telematics requirements from baseline snapshot...")
-        for c0_uid, item in telematics_baseline.items():
+        # 1. Validate terminal-category requirements
+        print(f"Checking {len(telematics_baseline)} Class 0 and terminal-category requirements from baseline snapshot...")
+        for uid, item in telematics_baseline.items():
             comp = item["component"]
 
-            if c0_uid not in self.vcr_requirements:
-                errors.append(f"[{comp}] Requirement {c0_uid} missing in VCR Class 0 specification")
+            if uid not in self.vcr_requirements:
+                errors.append(f"[{comp}] Requirement {uid} missing in VCR specification")
                 continue
 
-            v_crit, v_title, v_stmt, v_ancestor_stmt = self.resolve_ancestor_metadata(c0_uid)
-            ultimate_parent = self.ultimate_parent(c0_uid)
+            v_crit, v_title, v_stmt, v_ancestor_stmt = self.resolve_ancestor_metadata(uid)
+            ultimate_parent = self.ultimate_parent(uid)
             if not ultimate_parent:
-                errors.append(f"[{comp}] {c0_uid}: Ultimate parent requirement could not be resolved")
+                errors.append(f"[{comp}] {uid}: Ultimate parent requirement could not be resolved")
                 continue
 
             expected_crit = ultimate_parent["criticality"]
@@ -217,13 +216,13 @@ class RequirementValidator:
 
             if normalize_whitespace(v_crit) != normalize_whitespace(expected_crit):
                 errors.append(
-                    f"[{comp}] {c0_uid}: Criticality mismatch: "
+                    f"[{comp}] {uid}: Criticality mismatch: "
                     f"Ultimate parent='{expected_crit}', VCR='{v_crit}'"
                 )
 
             if normalize_whitespace(v_ancestor_stmt) != normalize_whitespace(expected_stmt):
                 errors.append(
-                    f"[{comp}] {c0_uid}: Cascaded parent statement mismatch:\n"
+                    f"[{comp}] {uid}: Cascaded parent statement mismatch:\n"
                     f"  Ultimate parent : {expected_stmt[:120] if expected_stmt else 'None'}...\n"
                     f"  VCR Resolved : {v_ancestor_stmt[:120] if v_ancestor_stmt else 'None'}..."
                 )
@@ -291,49 +290,13 @@ class RequirementValidator:
             if not node["criticality"]:
                 errors.append(f"[Generic ECU] Baseline requirement {uid} missing criticality")
 
-            # Check vehicle bus connection wrapper
-            veh_uid = f"VEH-{uid}"
-            if veh_uid not in self.vcr_requirements:
-                errors.append(f"[Generic ECU] Vehicle connection wrapper {veh_uid} missing")
-            else:
-                veh_node = self.vcr_requirements[veh_uid]
-                if not veh_node["parents"] or veh_node["parents"][0] != uid:
-                    errors.append(f"[Generic ECU] {veh_uid} does not properly link to parent {uid}")
+            if f"CLOUD-{uid}" in self.vcr_requirements:
+                errors.append(f"[Generic ECU] Unexpected cloud requirement CLOUD-{uid} found")
+            if f"MOBILE-{uid}" in self.vcr_requirements:
+                errors.append(f"[Generic ECU] Unexpected mobile requirement MOBILE-{uid} found")
 
-            # Check Class 0 (only on-board VEH component, NOT cloud or mobile)
-            c0_veh_uid = f"C0-VEH-{uid}"
-            if c0_veh_uid not in self.vcr_requirements:
-                errors.append(f"[Generic ECU] Class 0 vehicle connection {c0_veh_uid} missing")
-            else:
-                c0_node = self.vcr_requirements[c0_veh_uid]
-                if not c0_node["parents"] or c0_node["parents"][0] != veh_uid:
-                    errors.append(f"[Generic ECU] {c0_veh_uid} does not link to {veh_uid}")
-
-            if f"C0-CLOUD-{uid}" in self.vcr_requirements:
-                errors.append(f"[Generic ECU] Unexpected cloud requirement C0-CLOUD-{uid} found")
-            if f"C0-APP-{uid}" in self.vcr_requirements:
-                errors.append(f"[Generic ECU] Unexpected mobile requirement C0-APP-{uid} found")
-
-            # Check Classes 1..3 (both baseline and vehicle bus)
-            for c_num in [1, 2, 3]:
-                c_uid = f"C{c_num}-{uid}"
-                if c_uid not in self.vcr_requirements:
-                    errors.append(f"[Generic ECU] Class {c_num} baseline requirement {c_uid} missing")
-                else:
-                    c_node = self.vcr_requirements[c_uid]
-                    if not c_node["parents"] or c_node["parents"][0] != uid:
-                        errors.append(f"[Generic ECU] {c_uid} does not link to parent {uid}")
-
-                c_veh_uid = f"C{c_num}-VEH-{uid}"
-                if c_veh_uid not in self.vcr_requirements:
-                    errors.append(f"[Generic ECU] Class {c_num} vehicle connection {c_veh_uid} missing")
-                else:
-                    c_veh_node = self.vcr_requirements[c_veh_uid]
-                    if not c_veh_node["parents"] or c_veh_node["parents"][0] != veh_uid:
-                        errors.append(f"[Generic ECU] {c_veh_uid} does not link to parent {veh_uid}")
-
-            # Check Classes 4..7 (baseline)
-            for c_num in [4, 5, 6, 7]:
+            # Check Classes 1..7 (baseline)
+            for c_num in [1, 2, 3, 4, 5, 6, 7]:
                 c_uid = f"C{c_num}-{uid}"
                 if c_uid not in self.vcr_requirements:
                     errors.append(f"[Generic ECU] Class {c_num} baseline requirement {c_uid} missing")
@@ -356,13 +319,12 @@ class RequirementValidator:
 
         _, tsrm_requirements = parse_strictdoc_requirements(self.tsrm_dir)
         components = [
-            ("Vehicle Connection", "_vehicle_connection_tsrm.sdoc"),
-            ("Connectivity / Communications", "_connectivity_tsrm.sdoc"),
-            ("Cloud or Back-end", "_cloud_tsrm.sdoc"),
-            ("Mobile App", "_mobile_app_tsrm.sdoc"),
+            ("Connectivity / Communications", "_connectivity_tsrm.sdoc", "C0-"),
+            ("Cloud or Back-end", "_cloud_tsrm.sdoc", ""),
+            ("Mobile App / PC Software", "_mobile_app_tsrm.sdoc", ""),
         ]
 
-        for comp_name, comp_file in components:
+        for comp_name, comp_file, uid_prefix in components:
             comp_path = os.path.join(self.tsrm_dir, comp_file)
             if not os.path.exists(comp_path):
                 errors.append(f"TSRM component file missing: {comp_path}")
@@ -376,9 +338,9 @@ class RequirementValidator:
             print(f"Checking TSRM component: {comp_name} ({len(comp_reqs)} requirements)...")
 
             for uid, tsrm_node in comp_reqs.items():
-                c0_uid = f"C0-{uid}"
-                if c0_uid not in self.vcr_requirements:
-                    errors.append(f"[{comp_name}] Requirement {c0_uid} missing in VCR Class 0 specification")
+                vcr_uid = f"{uid_prefix}{uid}"
+                if vcr_uid not in self.vcr_requirements:
+                    errors.append(f"[{comp_name}] Requirement {vcr_uid} missing in VCR specification")
                     continue
 
                 if not tsrm_node["parents"]:
@@ -394,17 +356,17 @@ class RequirementValidator:
                 tsrm_crit = tsrm_parent["criticality"]
                 tsrm_parent_stmt = tsrm_parent["statement"]
 
-                vcr_crit, _, _, vcr_ancestor_stmt = self.resolve_ancestor_metadata(c0_uid)
+                vcr_crit, _, _, vcr_ancestor_stmt = self.resolve_ancestor_metadata(vcr_uid)
 
                 if normalize_whitespace(vcr_crit) != normalize_whitespace(tsrm_crit):
                     errors.append(
-                        f"[{comp_name}] {c0_uid}: Criticality mismatch: "
+                        f"[{comp_name}] {vcr_uid}: Criticality mismatch: "
                         f"TSRM='{tsrm_crit}', VCR='{vcr_crit}'"
                     )
 
                 if normalize_whitespace(vcr_ancestor_stmt) != normalize_whitespace(tsrm_parent_stmt):
                     errors.append(
-                        f"[{comp_name}] {c0_uid}: Cascaded parent statement mismatch:\n"
+                        f"[{comp_name}] {vcr_uid}: Cascaded parent statement mismatch:\n"
                         f"  TSRM Ancestor : {tsrm_parent_stmt[:120]}...\n"
                         f"  VCR Ancestor  : {vcr_ancestor_stmt[:120] if vcr_ancestor_stmt else 'None'}..."
                     )
