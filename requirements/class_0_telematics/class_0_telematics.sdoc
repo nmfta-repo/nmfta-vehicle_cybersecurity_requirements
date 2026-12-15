@@ -220,16 +220,6 @@ RELATIONS:
   ROLE: Refines
 
 [REQUIREMENT]
-UID: C0-COMMS-M-040
-STATEMENT: >>>
-Class 0 wireless interfaces SHALL satisfy requirement COMMS-M-040.
-<<<
-RELATIONS:
-- TYPE: Parent
-  VALUE: M-040
-  ROLE: Refines
-
-[REQUIREMENT]
 UID: C0-COMMS-PS-010
 STATEMENT: >>>
 Class 0 wireless interfaces SHALL satisfy requirement COMMS-PS-010.
@@ -647,6 +637,203 @@ Class 0 telematics systems SHALL satisfy baseline requirement SCP-100.
 RELATIONS:
 - TYPE: Parent
   VALUE: SCP-100
+  ROLE: Refines
+
+[TEXT]
+STATEMENT: >>>
+The following general system requirements also apply to Class 0 telematics systems.
+<<<
+
+[REQUIREMENT]
+UID: C0-AA-010
+STATUS: Draft
+TAGS: NEEDS_WORKING_GROUP_REVIEW
+STATEMENT: >>>
+Class 0 telematics systems SHALL satisfy baseline requirement AA-010.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: AA-010
+  ROLE: Refines
+
+[REQUIREMENT]
+UID: C0-AC-070
+STATUS: Draft
+TAGS: NEEDS_WORKING_GROUP_REVIEW
+STATEMENT: >>>
+Class 0 telematics systems SHALL satisfy baseline requirement AC-070.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: AC-070
+  ROLE: Refines
+
+[REQUIREMENT]
+UID: C0-M-020
+STATUS: Draft
+TAGS: NEEDS_WORKING_GROUP_REVIEW
+STATEMENT: >>>
+Class 0 telematics systems SHALL satisfy baseline requirement M-020.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: M-020
+  ROLE: Refines
+
+[REQUIREMENT]
+UID: C0-M-030
+STATUS: Draft
+TAGS: NEEDS_WORKING_GROUP_REVIEW
+STATEMENT: >>>
+Class 0 telematics systems SHALL satisfy baseline requirement M-030.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: M-030
+  ROLE: Refines
+
+[REQUIREMENT]
+UID: C0-M-031
+STATUS: Draft
+TAGS: NEEDS_WORKING_GROUP_REVIEW
+STATEMENT: >>>
+Class 0 telematics systems SHALL satisfy baseline requirement M-031.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: M-031
+  ROLE: Refines
+
+[REQUIREMENT]
+UID: C0-M-032
+STATUS: Draft
+TAGS: NEEDS_WORKING_GROUP_REVIEW
+STATEMENT: >>>
+Class 0 telematics systems SHALL satisfy baseline requirement M-032.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: M-032
+  ROLE: Refines
+
+[REQUIREMENT]
+UID: C0-P-010
+STATUS: Draft
+TAGS: NEEDS_WORKING_GROUP_REVIEW
+STATEMENT: >>>
+Class 0 telematics systems SHALL satisfy baseline requirement P-010.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: P-010
+  ROLE: Refines
+
+[REQUIREMENT]
+UID: C0-P-020
+STATUS: Draft
+TAGS: NEEDS_WORKING_GROUP_REVIEW
+STATEMENT: >>>
+Class 0 telematics systems SHALL satisfy baseline requirement P-020.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: P-020
+  ROLE: Refines
+
+[REQUIREMENT]
+UID: C0-SCP-093
+STATUS: Draft
+TAGS: NEEDS_WORKING_GROUP_REVIEW
+STATEMENT: >>>
+Class 0 telematics systems SHALL satisfy baseline requirement SCP-093.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SCP-093
+  ROLE: Refines
+
+[REQUIREMENT]
+UID: C0-SCP-092
+STATUS: Draft
+TAGS: NEEDS_WORKING_GROUP_REVIEW
+STATEMENT: >>>
+Class 0 telematics systems SHALL satisfy baseline requirement SCP-092.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SCP-092
+  ROLE: Refines
+
+[REQUIREMENT]
+UID: C0-SCP-110
+STATUS: Draft
+TAGS: NEEDS_WORKING_GROUP_REVIEW
+STATEMENT: >>>
+Class 0 telematics systems SHALL satisfy baseline requirement SCP-110.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SCP-110
+  ROLE: Refines
+
+[REQUIREMENT]
+UID: C0-SII-100
+STATUS: Draft
+TAGS: NEEDS_WORKING_GROUP_REVIEW
+STATEMENT: >>>
+Class 0 telematics systems SHALL satisfy baseline requirement SII-100.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SII-100
+  ROLE: Refines
+
+[REQUIREMENT]
+UID: C0-SII-190
+STATUS: Draft
+TAGS: NEEDS_WORKING_GROUP_REVIEW
+STATEMENT: >>>
+Class 0 telematics systems SHALL satisfy baseline requirement SII-190.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SII-190
+  ROLE: Refines
+
+[REQUIREMENT]
+UID: C0-HW-010
+STATUS: Draft
+TAGS: NEEDS_WORKING_GROUP_REVIEW
+STATEMENT: >>>
+Class 0 telematics systems SHALL satisfy baseline requirement HW-010.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: HW-010
+  ROLE: Refines
+
+[REQUIREMENT]
+UID: C0-RB-010
+STATUS: Draft
+TAGS: NEEDS_WORKING_GROUP_REVIEW
+STATEMENT: >>>
+Class 0 telematics systems SHALL satisfy baseline requirement RB-010.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: RB-010
+  ROLE: Refines
+
+[REQUIREMENT]
+UID: C0-SPL-010
+STATUS: Draft
+TAGS: NEEDS_WORKING_GROUP_REVIEW
+STATEMENT: >>>
+Class 0 telematics systems SHALL satisfy baseline requirement SPL-010.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SPL-010
   ROLE: Refines
 
 [[/SECTION]]
