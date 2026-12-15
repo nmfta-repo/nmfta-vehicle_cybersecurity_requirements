@@ -1329,17 +1329,17 @@ CRITICALITY: >>>
 High
 <<<
 STATEMENT: >>>
-The vendor system SHALL protect communications sessions against attacks including session hijacking and traffic manipulation. Where a session is understood to mean a time-limited authenticated login with the cloud or back-end.
+The OEM system SHALL protect communications sessions against attacks including session hijacking and traffic manipulation. Where a session is understood to mean a time-limited authenticated login with the cloud or back-end.
 
-The vendor system SHALL satisfy all of the following:
+The OEM system SHALL satisfy all of the following:
 
 * Sessions SHALL be invalidated immediately upon logout.
 * Session identifiers SHALL be cryptographically randomized and uniquely identified.
-* The vendor system SHALL implement one of the following trust protection methods:
+* The OEM system SHALL implement one of the following trust protection methods:
 
-  A. Certificate Pinning: Certificate authorities SHALL be restricted to a short (maximum 3), vendor-controlled set of acceptable certificate authorities or trust anchors. Certificate pinning SHALL be implemented on all telematics device to server communications (e.g., telematics gateways or IVGs). Administrative back-end systems may be exempt from certificate pinning to allow for enterprise intrusion-detection stream inspection.
+  A. Certificate Pinning: Certificate authorities SHALL be restricted to a short (maximum 3), OEM-controlled set of acceptable certificate authorities or trust anchors. Certificate pinning SHALL be implemented on all telematics device to server communications (e.g., telematics gateways or IVGs). Administrative back-end systems may be exempt from certificate pinning to allow for enterprise intrusion-detection stream inspection.
 
-  B. High-Assurance Trust Store: The telematics device SHALL securely provision, store, manage, and update trust anchors through controls that provide high assurance. The vendor SHALL demonstrate that:
+  B. High-Assurance Trust Store: The telematics device SHALL securely provision, store, manage, and update trust anchors through controls that provide high assurance. The OEM SHALL demonstrate that:
 
      * trust material is provisioned via integrity-protected process (e.g. in a trusted manufacturing or operational environment);
      * trust material is stored in protected memory or an equivalent access-controlled security boundary that prevents unauthorized modification;
@@ -1369,11 +1369,14 @@ CAIQ DSI-03.2 Do you utilize open encryption methodologies any time your infrast
 CTIA CCTPID 4.8 Encryption of Data in Transit
 <<<
 VERIFICATION: >>>
-Inspection of OEM-supplied documentation detailing the session management mechanism employed in OEM systems.
+Inspection of OEM-supplied documentation detailing the session management mechanism and trust-protection method employed in OEM systems.
 
-Ensure that certificate pinning is in use in communication path between telematics device and OEM’s infrastructure.
+Documented testing results shall confirm that sessions are invalidated at logout and that session identifiers are cryptographically randomized and uniquely identified.
 
-Ensure compliance with NIST 800-53 r5 control SC-23.
+Documented testing results shall additionally confirm one of the following:
+
+* Certificate Pinning: The communication path restricts trust to no more than three OEM-controlled certificate authorities or trust anchors, and pins the required telematics-device-to-server connections.
+* High-Assurance Trust Store: Trust material is securely provisioned and stored, trust-anchor updates are authenticated and rollback protected, and the trust store fails closed with a documented recovery process.
 <<<
 
 [REQUIREMENT]
@@ -1420,23 +1423,35 @@ CATEGORY: >>>
 System and Communication Protocols
 <<<
 CRITICALITY: >>>
-Low
+Medium
 <<<
 STATEMENT: >>>
-All privileged communication SHALL be protected against attacks including session hijacking and traffic manipulation. Where privileged communication is understood to mean communication involving one or more ECUs (including ECU-to-ECU communication) that requires confidentiality or integrity properties.
+The OEM shall protect privileged ECU diagnostic sessions against session hijacking and traffic manipulation.
+
+The ECU shall satisfy all of the following:
+
+* Privileged sessions shall be established only after the communicating party is authenticated.
+* Session identifiers shall be cryptographically randomized and uniquely generated for each privileged session.
+* Session identifiers shall be invalidated immediately upon logout, authentication failure, or authorized session termination.
+* The ECU shall reject reused, expired, or out-of-sequence privileged-session identifiers.
 <<<
 COMMENT: >>>
-Examples:
-
-* Authenticated and protected diagnostic sessions (e.g., UDS Service 29, UDS Service 84, authenticated SOVD).
-* Authenticated and protected application messaging (e.g., secOC, J1939-91C, mTLS).
+Examples include authenticated diagnostic sessions such as UDS Service 29, UDS Service 84, and authenticated SOVD.
 <<<
 PUB_REFS: >>>
 NIST 800-53 r5 SC-23 - SESSION AUTHENTICITY
 Protect the authenticity of communications sessions.
+
+NIST 800-53 r5 SC-23 (1) - SESSION AUTHENTICITY | INVALIDATE SESSION IDENTIFIERS AT LOGOUT
+Invalidate session identifiers upon user logout or other session termination.
+
+NIST 800-53 r5 SC-23 (3) - SESSION AUTHENTICITY | UNIQUE SYSTEM-GENERATED SESSION IDENTIFIERS
+Generate a unique session identifier for each session with organization-defined randomness requirements.
 <<<
 VERIFICATION: >>>
-Inspection of vendor-supplied documentation detailing the communication management mechanism employed in vendor systems.
+Documented testing results shall confirm that privileged diagnostic or configuration sessions require authentication and protect session authenticity and integrity.
+
+Documented testing results shall verify that session identifiers are cryptographically randomized, unique, rejected when reused or expired, and invalidated immediately after logout, authentication failure, or authorized termination.
 <<<
 
 [REQUIREMENT]
