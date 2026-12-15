@@ -7,43 +7,49 @@ window.StrictDoc.project.map = {
 
   {"_LINK":"None-Vehicle-Cybersecurity-Requirements-Overview-and-General-Information" },
 
-  {"_LINK":"cbec44bc95784b8c83228a072cfa3048" },
+  {"_LINK":"10275ed99ef64003ac311ba9e698e3c5" },
 
   {"_LINK":"1-Preface-and-Disclaimer-of-Liability" },
 
-  {"_LINK":"7cd9f2bad9154372b6938808fb9f7a52" },
+  {"_LINK":"42f619d18f624cf8b5096a8ba4841c3f" },
 
   {"_LINK":"2-Glossary-and-List-of-Abbreviations" },
 
-  {"_LINK":"a036e1f55f5245dc8d6f5fdb33b79417" },
+  {"_LINK":"45d55351388d4db485b47388ab741838" },
 
   {"_LINK":"3-Terms-and-Definitions" },
 
-  {"_LINK":"2635c59d34aa4a2aa0d0c0379cb5dced" },
+  {"_LINK":"31ba46c48eff4ce0b38b597ca9279de8" },
 
   {"_LINK":"4-Requirements-Structure-in-This-Document" },
 
-  {"_LINK":"4242ec99017040f6ba0510b964e83b47" },
+  {"_LINK":"b5904a879a5a4ab2b188cf7ec88c3159" },
 
   {"_LINK":"5-Purpose-Architectural-Scope" },
 
-  {"_LINK":"29fe65038225452e9043f53439dd4fab" },
+  {"_LINK":"39633df06b554a68a8dcb2f55cae98fc" },
 
   {"_LINK":"6-Device-Classes-and-Classification-Heuristics" },
 
-  {"_LINK":"51e2f5ea856e4d21b4fc94876030cbef" },
+  {"_LINK":"a10434d7615f4d6ca59c35691dfdd1e4" },
 
   {"_LINK":"7-Telematics-Systems-in-Commercial-Fleets-Special-Handling-Evaluation-Guidance" },
 
-  {"_LINK":"b76bfff3522a44bb86e05ac0732547c0" },
+  {"_LINK":"4002d883d24744909c1c5a2eb41f1be6" },
 
   {"_LINK":"8-Requirements-Structure-and-Options-Handling-CONTAINS_OPTIONS" },
 
-  {"_LINK":"f09ff28ab8b04f5984cb0600210255eb" },
+  {"_LINK":"30380e997d684cf2a8bb48038d70cac2" },
 
   {"_LINK":"9-Acknowledgements" },
 
-  {"_LINK":"97d3c47cca044ba498ddd6cec9c52705" }, ],
+  {"_LINK":"8d25153ca89e41afb989c9ccc08d0e29" }, ],
+ "nmfta-vehicle_cybersecurity_requirements/docs/requirement_allocation_matrix.sdoc.html": [
+
+
+  {"_LINK":"None-Requirement-Allocation-Matrix" },
+
+  {"_LINK":"bfc38c345a39431bbe29c80ea9a2b767" }, ],
  "nmfta-vehicle_cybersecurity_requirements/requirements/all_common/baseline_ecu.sdoc.html": [
 
 
@@ -51,7 +57,7 @@ window.StrictDoc.project.map = {
 
   {"_LINK":"1-Baseline-Security-Requirements" },
 
-  {"_LINK":"059c8f8b3b7944b88ca72d2b19b7582f" },
+  {"_LINK":"24af0a6672e44f318cefe55b2a6ac5dc" },
 
   {"UID":"AA-010","_LINK":"AA-010" },
 
@@ -223,11 +229,11 @@ window.StrictDoc.project.map = {
 
   {"_LINK":"None-Vehicle-Network-Gateway-Security-Requirements" },
 
-  {"_LINK":"ec7c6670fe824f91869b50a1c85f7695" },
+  {"_LINK":"659c26709808413b8539527ccef7c227" },
 
   {"_LINK":"1-Security-Requirements-for-Abstract-Boundary-Gateways" },
 
-  {"_LINK":"72f2d9570f83404b8ef1cbe884414b80" },
+  {"_LINK":"b101264139414497832d2b263956649e" },
 
   {"UID":"AGW-S-000","_LINK":"AGW-S-000" },
 
@@ -255,13 +261,13 @@ window.StrictDoc.project.map = {
 
   {"_LINK":"1.13-Security-Requirements-for-CAN-Gateways" },
 
-  {"_LINK":"5fe59a272e4c4799922c157132dbb0f0" },
+  {"_LINK":"a79d26c99dfa402f925a23b442aa13ee" },
 
   {"UID":"CGW-S-001","_LINK":"CGW-S-001" },
 
   {"_LINK":"1.13.2-Preserves-Atomic-Multicast-CGW-S-005-Series" },
 
-  {"_LINK":"65a8ad2e7d8f450296c2d5fea6611622" },
+  {"_LINK":"e1390c6d3e424c73bad14139010bae5d" },
 
   {"UID":"CGW-S-005a","_LINK":"CGW-S-005a" },
 
@@ -281,7 +287,7 @@ window.StrictDoc.project.map = {
 
   {"_LINK":"1.13.3.3-Prevents-CAN-Protocol-Attacks-CGW-S-008-Series" },
 
-  {"_LINK":"8532b16c2c5b4f20b28903a01f10e3cb" },
+  {"_LINK":"abeee8f7bdcf4567ae27fa96ba69bb57" },
 
   {"UID":"CGW-S-008a","_LINK":"CGW-S-008a" },
 
@@ -297,7 +303,7 @@ window.StrictDoc.project.map = {
 
   {"_LINK":"1.14-Security-Requirements-for-J1939-Gateways" },
 
-  {"_LINK":"ae2c5efc15bc4d368c3ba6fbe54f98e4" },
+  {"_LINK":"4f6726716f7249e6b17558d040624b48" },
 
   {"UID":"J1939GW-S-039","_LINK":"J1939GW-S-039" },
 
@@ -307,7 +313,7 @@ window.StrictDoc.project.map = {
 
   {"_LINK":"2-Security-Requirements-for-Abstract-Boundary-Potential-Pivots" },
 
-  {"_LINK":"d083cb4bc0f443aaacb0a2c805170f44" },
+  {"_LINK":"820bb27591f945058c1fabdbacc7c1a1" },
 
   {"UID":"NGW-S-001","_LINK":"NGW-S-001" },
 
@@ -325,7 +331,7 @@ window.StrictDoc.project.map = {
 
   {"_LINK":"None-Class-0-Telematics-Security-Requirements" },
 
-  {"_LINK":"b273c3d548094b9a887e15b2256b71bc" },
+  {"_LINK":"7d2f2609233c4e3089f1d332ad6b3603" },
 
   {"_LINK":"1-Wireless-Connectivity-Security-Requirements-Applicability" },
 
@@ -368,8 +374,6 @@ window.StrictDoc.project.map = {
   {"UID":"C0-COMMS-IR-010","_LINK":"C0-COMMS-IR-010" },
 
   {"UID":"C0-COMMS-M-010","_LINK":"C0-COMMS-M-010" },
-
-  {"UID":"C0-COMMS-M-040","_LINK":"C0-COMMS-M-040" },
 
   {"UID":"C0-COMMS-PS-010","_LINK":"C0-COMMS-PS-010" },
 
@@ -453,13 +457,47 @@ window.StrictDoc.project.map = {
 
   {"UID":"C0-COMMS-SII-200","_LINK":"C0-COMMS-SII-200" },
 
-  {"UID":"C0-SCP-100","_LINK":"C0-SCP-100" }, ],
+  {"UID":"C0-SCP-100","_LINK":"C0-SCP-100" },
+
+  {"_LINK":"80b891fbc5754b528e334b13f576c2f6" },
+
+  {"UID":"C0-AA-010","_LINK":"C0-AA-010" },
+
+  {"UID":"C0-AC-070","_LINK":"C0-AC-070" },
+
+  {"UID":"C0-M-020","_LINK":"C0-M-020" },
+
+  {"UID":"C0-M-030","_LINK":"C0-M-030" },
+
+  {"UID":"C0-M-031","_LINK":"C0-M-031" },
+
+  {"UID":"C0-M-032","_LINK":"C0-M-032" },
+
+  {"UID":"C0-P-010","_LINK":"C0-P-010" },
+
+  {"UID":"C0-P-020","_LINK":"C0-P-020" },
+
+  {"UID":"C0-SCP-093","_LINK":"C0-SCP-093" },
+
+  {"UID":"C0-SCP-092","_LINK":"C0-SCP-092" },
+
+  {"UID":"C0-SCP-110","_LINK":"C0-SCP-110" },
+
+  {"UID":"C0-SII-100","_LINK":"C0-SII-100" },
+
+  {"UID":"C0-SII-190","_LINK":"C0-SII-190" },
+
+  {"UID":"C0-HW-010","_LINK":"C0-HW-010" },
+
+  {"UID":"C0-RB-010","_LINK":"C0-RB-010" },
+
+  {"UID":"C0-SPL-010","_LINK":"C0-SPL-010" }, ],
  "nmfta-vehicle_cybersecurity_requirements/requirements/class_1_wireless_multiseg/class_1_wireless_multiseg.sdoc.html": [
 
 
   {"_LINK":"None-Class-1-Multi-Segment-with-Wireless-Security-Requirements" },
 
-  {"_LINK":"1f2a545889e7458ab702e49902791344" },
+  {"_LINK":"3ea788b825ef4a55ae027778cafcde1e" },
 
   {"_LINK":"1-Baseline-Security-Requirements-Applicability" },
 
@@ -549,9 +587,9 @@ window.StrictDoc.project.map = {
 
   {"UID":"C1-SCP-060","_LINK":"C1-SCP-060" },
 
-  {"UID":"C1-SCP-090","_LINK":"C1-SCP-090" },
-
   {"UID":"C1-SCP-091","_LINK":"C1-SCP-091" },
+
+  {"UID":"C1-SCP-093","_LINK":"C1-SCP-093" },
 
   {"UID":"C1-SCP-092","_LINK":"C1-SCP-092" },
 
@@ -623,7 +661,7 @@ window.StrictDoc.project.map = {
 
   {"_LINK":"None-Class-2-Vehicle-Gateway-Security-Requirements" },
 
-  {"_LINK":"8ab47598fa1d44cb98329356f99ea900" },
+  {"_LINK":"eff50ee377b944b3a82cb04c3333ac4e" },
 
   {"_LINK":"1-Baseline-Security-Requirements-Applicability" },
 
@@ -705,9 +743,9 @@ window.StrictDoc.project.map = {
 
   {"UID":"C2-SCP-060","_LINK":"C2-SCP-060" },
 
-  {"UID":"C2-SCP-090","_LINK":"C2-SCP-090" },
-
   {"UID":"C2-SCP-091","_LINK":"C2-SCP-091" },
+
+  {"UID":"C2-SCP-093","_LINK":"C2-SCP-093" },
 
   {"UID":"C2-SCP-092","_LINK":"C2-SCP-092" },
 
@@ -833,23 +871,13 @@ window.StrictDoc.project.map = {
 
   {"UID":"C2-J1939GW-S-029","_LINK":"C2-J1939GW-S-029" },
 
-  {"UID":"C2-J1939GW-S-089","_LINK":"C2-J1939GW-S-089" },
-
-  {"UID":"C2-NGW-S-001","_LINK":"C2-NGW-S-001" },
-
-  {"UID":"C2-NGW-S-002","_LINK":"C2-NGW-S-002" },
-
-  {"UID":"C2-NGW-S-003","_LINK":"C2-NGW-S-003" },
-
-  {"UID":"C2-NGW-S-004","_LINK":"C2-NGW-S-004" },
-
-  {"UID":"C2-NGW-S-005","_LINK":"C2-NGW-S-005" }, ],
+  {"UID":"C2-J1939GW-S-089","_LINK":"C2-J1939GW-S-089" }, ],
  "nmfta-vehicle_cybersecurity_requirements/requirements/class_3_multiseg_untrusted/class_3_multiseg_untrusted.sdoc.html": [
 
 
   {"_LINK":"None-Class-3-Multi-Segment-with-Untrusted-Wired-Connection-Security-Requirements" },
 
-  {"_LINK":"917ef296806141eeb634028da3b8ff76" },
+  {"_LINK":"55ba9384c57a447394f8f09db69ad9d6" },
 
   {"_LINK":"1-Baseline-Security-Requirements-Applicability" },
 
@@ -931,9 +959,9 @@ window.StrictDoc.project.map = {
 
   {"UID":"C3-SCP-060","_LINK":"C3-SCP-060" },
 
-  {"UID":"C3-SCP-090","_LINK":"C3-SCP-090" },
-
   {"UID":"C3-SCP-091","_LINK":"C3-SCP-091" },
+
+  {"UID":"C3-SCP-093","_LINK":"C3-SCP-093" },
 
   {"UID":"C3-SCP-092","_LINK":"C3-SCP-092" },
 
@@ -999,13 +1027,25 @@ window.StrictDoc.project.map = {
 
   {"UID":"C3-RB-010","_LINK":"C3-RB-010" },
 
-  {"UID":"C3-SPL-010","_LINK":"C3-SPL-010" }, ],
+  {"UID":"C3-SPL-010","_LINK":"C3-SPL-010" },
+
+  {"_LINK":"5a6f3b251b934bc3ab2f83a79e8e21e8" },
+
+  {"UID":"C3-NGW-S-001","_LINK":"C3-NGW-S-001" },
+
+  {"UID":"C3-NGW-S-002","_LINK":"C3-NGW-S-002" },
+
+  {"UID":"C3-NGW-S-003","_LINK":"C3-NGW-S-003" },
+
+  {"UID":"C3-NGW-S-004","_LINK":"C3-NGW-S-004" },
+
+  {"UID":"C3-NGW-S-005","_LINK":"C3-NGW-S-005" }, ],
  "nmfta-vehicle_cybersecurity_requirements/requirements/class_4_multiseg/class_4_multiseg.sdoc.html": [
 
 
   {"_LINK":"None-Class-4-Multi-Segment-Security-Requirements" },
 
-  {"_LINK":"bb67ef320e484d45b9897cbc0a4f65bb" },
+  {"_LINK":"abbc43173b954884b1d1ce6eef160334" },
 
   {"_LINK":"1-Baseline-Security-Requirements-Applicability" },
 
@@ -1085,9 +1125,9 @@ window.StrictDoc.project.map = {
 
   {"UID":"C4-SCP-040","_LINK":"C4-SCP-040" },
 
-  {"UID":"C4-SCP-090","_LINK":"C4-SCP-090" },
-
   {"UID":"C4-SCP-091","_LINK":"C4-SCP-091" },
+
+  {"UID":"C4-SCP-093","_LINK":"C4-SCP-093" },
 
   {"UID":"C4-SCP-092","_LINK":"C4-SCP-092" },
 
@@ -1159,7 +1199,7 @@ window.StrictDoc.project.map = {
 
   {"_LINK":"None-Class-5-Single-Segment-High-Risk-Security-Requirements" },
 
-  {"_LINK":"bba6678f6a1d4369977c00f3b0b5033b" },
+  {"_LINK":"a51c48ea586f4c6f825ea57586c13c59" },
 
   {"_LINK":"1-Baseline-Security-Requirements-Applicability" },
 
@@ -1239,9 +1279,9 @@ window.StrictDoc.project.map = {
 
   {"UID":"C5-SCP-040","_LINK":"C5-SCP-040" },
 
-  {"UID":"C5-SCP-090","_LINK":"C5-SCP-090" },
-
   {"UID":"C5-SCP-091","_LINK":"C5-SCP-091" },
+
+  {"UID":"C5-SCP-093","_LINK":"C5-SCP-093" },
 
   {"UID":"C5-SCP-092","_LINK":"C5-SCP-092" },
 
@@ -1313,7 +1353,7 @@ window.StrictDoc.project.map = {
 
   {"_LINK":"None-Class-6-Single-Segment-Medium-Risk-Security-Requirements" },
 
-  {"_LINK":"5da9a15a2c834b97aa0438270f559810" },
+  {"_LINK":"bb208579e6b2438ba2e975e9293e10e7" },
 
   {"_LINK":"1-Baseline-Security-Requirements-Applicability" },
 
@@ -1393,9 +1433,9 @@ window.StrictDoc.project.map = {
 
   {"UID":"C6-SCP-040","_LINK":"C6-SCP-040" },
 
-  {"UID":"C6-SCP-090","_LINK":"C6-SCP-090" },
-
   {"UID":"C6-SCP-091","_LINK":"C6-SCP-091" },
+
+  {"UID":"C6-SCP-093","_LINK":"C6-SCP-093" },
 
   {"UID":"C6-SCP-092","_LINK":"C6-SCP-092" },
 
@@ -1467,7 +1507,7 @@ window.StrictDoc.project.map = {
 
   {"_LINK":"None-Class-7-Single-Segment-Low-Risk-Security-Requirements" },
 
-  {"_LINK":"a6891cd8680a4527ac9121f2f800b524" },
+  {"_LINK":"131a070c15d94c5a978216ff812cf2b6" },
 
   {"_LINK":"1-Baseline-Security-Requirements-Applicability" },
 
@@ -1547,9 +1587,9 @@ window.StrictDoc.project.map = {
 
   {"UID":"C7-SCP-040","_LINK":"C7-SCP-040" },
 
-  {"UID":"C7-SCP-090","_LINK":"C7-SCP-090" },
-
   {"UID":"C7-SCP-091","_LINK":"C7-SCP-091" },
+
+  {"UID":"C7-SCP-093","_LINK":"C7-SCP-093" },
 
   {"UID":"C7-SCP-092","_LINK":"C7-SCP-092" },
 
@@ -1621,7 +1661,7 @@ window.StrictDoc.project.map = {
 
   {"_LINK":"None-CLOUD-Service-Security-Requirements" },
 
-  {"_LINK":"0bf0058420c54ef591fd6c55b0f7d4b5" },
+  {"_LINK":"8436b5ea745e4df795b5a6e5d096902e" },
 
   {"UID":"CLOUD-AA-010","_LINK":"CLOUD-AA-010" },
 
@@ -1741,13 +1781,25 @@ window.StrictDoc.project.map = {
 
   {"UID":"CLOUD-SII-180","_LINK":"CLOUD-SII-180" },
 
-  {"UID":"CLOUD-SII-200","_LINK":"CLOUD-SII-200" }, ],
+  {"UID":"CLOUD-SII-200","_LINK":"CLOUD-SII-200" },
+
+  {"UID":"CLOUD-AC-020","_LINK":"CLOUD-AC-020" },
+
+  {"UID":"CLOUD-CM-010","_LINK":"CLOUD-CM-010" },
+
+  {"UID":"CLOUD-SCP-093","_LINK":"CLOUD-SCP-093" },
+
+  {"UID":"CLOUD-SCP-100","_LINK":"CLOUD-SCP-100" },
+
+  {"UID":"CLOUD-SCP-140","_LINK":"CLOUD-SCP-140" },
+
+  {"UID":"CLOUD-SII-190","_LINK":"CLOUD-SII-190" }, ],
  "nmfta-vehicle_cybersecurity_requirements/requirements/mobile/mobile_app.sdoc.html": [
 
 
   {"_LINK":"None-MOBILE-PC-Software-Security-Requirements" },
 
-  {"_LINK":"83fa6a41a506499482d52484cdb85337" },
+  {"_LINK":"146668b40d464558a849c1c769872057" },
 
   {"UID":"MOBILE-AC-010","_LINK":"MOBILE-AC-010" },
 
@@ -1847,5 +1899,19 @@ window.StrictDoc.project.map = {
 
   {"UID":"MOBILE-SII-190","_LINK":"MOBILE-SII-190" },
 
-  {"UID":"MOBILE-SII-200","_LINK":"MOBILE-SII-200" }, ],
+  {"UID":"MOBILE-SII-200","_LINK":"MOBILE-SII-200" },
+
+  {"UID":"MOBILE-AA-010","_LINK":"MOBILE-AA-010" },
+
+  {"UID":"MOBILE-AC-020","_LINK":"MOBILE-AC-020" },
+
+  {"UID":"MOBILE-CM-010","_LINK":"MOBILE-CM-010" },
+
+  {"UID":"MOBILE-SCP-093","_LINK":"MOBILE-SCP-093" },
+
+  {"UID":"MOBILE-SCP-092","_LINK":"MOBILE-SCP-092" },
+
+  {"UID":"MOBILE-SCP-100","_LINK":"MOBILE-SCP-100" },
+
+  {"UID":"MOBILE-SII-100","_LINK":"MOBILE-SII-100" }, ],
 };
