@@ -1446,12 +1446,12 @@ NIST 800-53 r5 SC-23 (1) - SESSION AUTHENTICITY | INVALIDATE SESSION IDENTIFIERS
 Invalidate session identifiers upon user logout or other session termination.
 
 NIST 800-53 r5 SC-23 (3) - SESSION AUTHENTICITY | UNIQUE SYSTEM-GENERATED SESSION IDENTIFIERS
-Generate a unique session identifier for each session with organization-defined randomness requirements.
+Generate a unique session identifier for each session with [Assignment: organization defined randomness requirements] and recognize only session identifiers that are system generated.
 <<<
 VERIFICATION: >>>
-Documented testing results shall confirm that privileged diagnostic or configuration sessions require authentication and protect session authenticity and integrity.
+Documented testing results shall confirm that privileged ECU diagnostic sessions require authentication and protect session authenticity and integrity.
 
-Documented testing results shall verify that session identifiers are cryptographically randomized, unique, rejected when reused or expired, and invalidated immediately after logout, authentication failure, or authorized termination.
+Documented testing results shall verify that session identifiers are cryptographically randomized, unique, rejected when reused, expired, or out of sequence, and invalidated immediately after logout, authentication failure, or authorized termination.
 <<<
 
 [REQUIREMENT]
