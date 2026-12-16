@@ -751,6 +751,7 @@ RELATIONS:
 UID: C0-SCP-110
 STATUS: Draft
 TAGS: NEEDS_WORKING_GROUP_REVIEW
+CRITICALITY: Medium
 STATEMENT: >>>
 Class 0 telematics systems SHALL satisfy baseline requirement SCP-110.
 <<<

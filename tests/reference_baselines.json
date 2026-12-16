@@ -706,7 +706,7 @@
       "component": "Cloud or Back-end",
       "tsrm_uid": "CLOUD-SCP-110",
       "parent_uid": "SCP-110",
-      "criticality": "High",
+      "criticality": "Medium",
       "cascaded_statement": "The vendor’s system shall provide a means to download unstructured customer data in an industry-standard format (Open Telematics API). This download will occur over secured communication protocols."
     },
     "CLOUD-SCP-120": {
