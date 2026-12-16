@@ -955,6 +955,16 @@ RELATIONS:
   VALUE: NGW-S-005
   ROLE: Refines
 
-[[/SECTION]]
+[REQUIREMENT]
+UID: C3-SCP-093
+STATUS: Draft
+TAGS: NEEDS_WORKING_GROUP_REVIEW
+STATEMENT: >>>
+Class 3 devices SHALL satisfy baseline requirement SCP-093.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SCP-093
+  ROLE: Refines
 
 [[/SECTION]]

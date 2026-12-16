@@ -819,6 +819,16 @@ RELATIONS:
   VALUE: SPL-010
   ROLE: Refines
 
-[[/SECTION]]
+[REQUIREMENT]
+UID: C0-SCP-093
+STATUS: Draft
+TAGS: NEEDS_WORKING_GROUP_REVIEW
+STATEMENT: >>>
+Class 0 telematics systems SHALL satisfy baseline requirement SCP-093.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SCP-093
+  ROLE: Refines
 
 [[/SECTION]]

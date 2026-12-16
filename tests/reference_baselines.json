@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "description": "Hermetic golden baseline of TSRM Class 0 connectivity and terminal category requirements (172 total) and Gateway (34 gateway controls) specifications for CI validation.",
+  "description": "Hermetic golden baseline of TSRM Class 0 connectivity and terminal category requirements (174 total) and Gateway (34 gateway controls) specifications for CI validation.",
   "telematics": {
     "C0-COMMS-AC-010": {
       "component": "Connectivity / Communications",
@@ -1205,6 +1205,20 @@
       "parent_uid": "SII-200",
       "criticality": "Low",
       "cascaded_statement": "The vendor shall participate in a cybersecurity information sharing and analysis group in the heavy vehicle industry"
+    },
+    "CLOUD-SCP-093": {
+      "component": "Cloud Component",
+      "tsrm_uid": "CLOUD-SCP-093",
+      "parent_uid": "SCP-093",
+      "criticality": "High",
+      "cascaded_statement": "The device SHALL prevent rollback to aprevious versions of cryptographic keys:\ncFollowing a cryptographic key update or replacement operation, any previous version of the cryptographic key SHALL be securely erased and invalidated."
+    },
+    "MOBILE-SCP-093": {
+      "component": "Mobile App",
+      "tsrm_uid": "MOBILE-SCP-093",
+      "parent_uid": "SCP-093",
+      "criticality": "High",
+      "cascaded_statement": "The device SHALL prevent rollback to aprevious versions of cryptographic keys:\ncFollowing a cryptographic key update or replacement operation, any previous version of the cryptographic key SHALL be securely erased and invalidated."
     }
   },
   "gateways": {

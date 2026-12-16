@@ -511,3 +511,13 @@ RELATIONS:
 - TYPE: Parent
   VALUE: SII-200
   ROLE: Refines
+
+[REQUIREMENT]
+UID: MOBILE-SCP-093
+STATEMENT: >>>
+This MOBILE / PC Software category must satisfy requirement SCP-093
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SCP-093
+  ROLE: Refines
