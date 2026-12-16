@@ -273,6 +273,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: MOBILE-SCP-090
+CRITICALITY: Medium
 STATEMENT: >>>
 This MOBILE / PC Software category must satisfy requirement SCP-090
 <<<
