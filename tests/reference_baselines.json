@@ -580,7 +580,7 @@
       "component": "Cloud or Back-end",
       "tsrm_uid": "CLOUD-P-030",
       "parent_uid": "P-030",
-      "criticality": "High",
+      "criticality": "Medium",
       "cascaded_statement": "The vendor shall provide interfaces to their backend using the Open Telematics API -- enabling carriers to have failover to other providers to avoid interruptions due to single point of failure in provider telematics services."
     },
     "CLOUD-PS-010": {

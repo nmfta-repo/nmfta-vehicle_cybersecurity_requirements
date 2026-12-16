@@ -213,6 +213,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: CLOUD-P-030
+CRITICALITY: Medium
 STATEMENT: >>>
 This Cloud or Back-end component must satisfy requirement P-030
 <<<
