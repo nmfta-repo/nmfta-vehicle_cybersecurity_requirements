@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "description": "Hermetic golden baseline of TSRM Class 0 connectivity and terminal category requirements (179 total) and Gateway (34 gateway controls) specifications for CI validation.",
+  "description": "Hermetic golden baseline of TSRM Class 0 connectivity and terminal category requirements (187 total) and Gateway (34 gateway controls) specifications for CI validation.",
   "telematics": {
     "C0-COMMS-AC-010": {
       "component": "Connectivity / Communications",
@@ -1254,6 +1254,62 @@
       "parent_uid": "SII-190",
       "criticality": "Low",
       "cascaded_statement": "The OEM’s software will have software resiliency measures included that will slow the progress of tampering and reverse engineering efforts."
+    },
+    "MOBILE-AA-010": {
+      "component": "Mobile App",
+      "tsrm_uid": "MOBILE-AA-010",
+      "parent_uid": "AA-010",
+      "criticality": "Medium",
+      "cascaded_statement": "The OEM's system shall record event and system logs"
+    },
+    "MOBILE-AC-020": {
+      "component": "Mobile App",
+      "tsrm_uid": "MOBILE-AC-020",
+      "parent_uid": "AC-020",
+      "criticality": "High",
+      "cascaded_statement": "All actions taken by the OEM's system that are capable of supporting access controls shall be configured such that each user account or process/service account are assigned only the minimal privileges required to perform the specific, intended, actions of the user or process/service account."
+    },
+    "MOBILE-CM-010": {
+      "component": "Mobile App",
+      "tsrm_uid": "MOBILE-CM-010",
+      "parent_uid": "CM-010",
+      "criticality": "Medium",
+      "cascaded_statement": "All components of the OEM's system shall be configured to utilize the principle of least functionality and use only the services necessary for secure operations of the system. Additionally, customers should have the option of disabling any features they do not want or do not need by having unnecessary services’ executables removed or at least disabled such that their execution (by even superuser) is not possible in deployed systems."
+    },
+    "MOBILE-SCP-092": {
+      "component": "Mobile App",
+      "tsrm_uid": "MOBILE-SCP-092",
+      "parent_uid": "SCP-092",
+      "criticality": "Medium",
+      "cascaded_statement": "The OEMs’ systems shall implement protection of remote communication sessions by implementation of an inactivity timer that disconnects / de-authenticates the user after no more than 5 minutes of inactivity."
+    },
+    "MOBILE-SCP-100": {
+      "component": "Mobile App",
+      "tsrm_uid": "MOBILE-SCP-100",
+      "parent_uid": "SCP-100",
+      "criticality": "Medium",
+      "cascaded_statement": "The OEM's system shall separate execution domains and/or processes (e.g. process isolation within both the telematics device and back-end system and between the serial communications in the telematics device and the interface to the vehicle network)"
+    },
+    "MOBILE-SII-100": {
+      "component": "Mobile App",
+      "tsrm_uid": "MOBILE-SII-100",
+      "parent_uid": "SII-100",
+      "criticality": "High",
+      "cascaded_statement": "The OEM must monitor information systems for attack and unauthorized access including employing automated analysis tools"
+    },
+    "MOBILE-P-010": {
+      "component": "Mobile App",
+      "tsrm_uid": "MOBILE-P-010",
+      "parent_uid": "P-010",
+      "criticality": "Medium",
+      "cascaded_statement": "The OEM shall have a System Security Plan (SSP) which details a clear and concise understanding of authorization boundaries of the system."
+    },
+    "MOBILE-P-020": {
+      "component": "Mobile App",
+      "tsrm_uid": "MOBILE-P-020",
+      "parent_uid": "P-020",
+      "criticality": "Medium",
+      "cascaded_statement": "The OEM shall have a documented Information Security Architecture (ISA) for the system."
     }
   },
   "gateways": {
