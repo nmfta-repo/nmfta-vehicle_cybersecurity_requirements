@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "description": "Hermetic golden baseline of TSRM Class 0 connectivity and terminal category requirements (174 total) and Gateway (34 gateway controls) specifications for CI validation.",
+  "description": "Hermetic golden baseline of TSRM Class 0 connectivity and terminal category requirements (179 total) and Gateway (34 gateway controls) specifications for CI validation.",
   "telematics": {
     "C0-COMMS-AC-010": {
       "component": "Connectivity / Communications",
@@ -1219,6 +1219,41 @@
       "parent_uid": "SCP-093",
       "criticality": "High",
       "cascaded_statement": "The device SHALL prevent rollback to aprevious versions of cryptographic keys:\ncFollowing a cryptographic key update or replacement operation, any previous version of the cryptographic key SHALL be securely erased and invalidated."
+    },
+    "CLOUD-AC-020": {
+      "component": "Cloud Component",
+      "tsrm_uid": "CLOUD-AC-020",
+      "parent_uid": "AC-020",
+      "criticality": "High",
+      "cascaded_statement": "All actions taken by the OEM's system that are capable of supporting access controls shall be configured such that each user account or process/service account are assigned only the minimal privileges required to perform the specific, intended, actions of the user or process/service account."
+    },
+    "CLOUD-CM-010": {
+      "component": "Cloud Component",
+      "tsrm_uid": "CLOUD-CM-010",
+      "parent_uid": "CM-010",
+      "criticality": "Medium",
+      "cascaded_statement": "All components of the OEM's system shall be configured to utilize the principle of least functionality and use only the services necessary for secure operations of the system. Additionally, customers should have the option of disabling any features they do not want or do not need by having unnecessary services’ executables removed or at least disabled such that their execution (by even superuser) is not possible in deployed systems."
+    },
+    "CLOUD-SCP-100": {
+      "component": "Cloud Component",
+      "tsrm_uid": "CLOUD-SCP-100",
+      "parent_uid": "SCP-100",
+      "criticality": "Medium",
+      "cascaded_statement": "The OEM's system shall separate execution domains and/or processes (e.g. process isolation within both the telematics device and back-end system and between the serial communications in the telematics device and the interface to the vehicle network)"
+    },
+    "CLOUD-SCP-140": {
+      "component": "Cloud Component",
+      "tsrm_uid": "CLOUD-SCP-140",
+      "parent_uid": "SCP-140",
+      "criticality": "Low",
+      "cascaded_statement": "OEMs must ensure that their authentication mechanism is protected against brute force attacks. This includes ensuring that any password storage functions provide sufficient security through the use of industry best practice hashing mechanisms (such as BCrypt), as well as providing limits on access to sensitive services."
+    },
+    "CLOUD-SII-190": {
+      "component": "Cloud Component",
+      "tsrm_uid": "CLOUD-SII-190",
+      "parent_uid": "SII-190",
+      "criticality": "Low",
+      "cascaded_statement": "The OEM’s software will have software resiliency measures included that will slow the progress of tampering and reverse engineering efforts."
     }
   },
   "gateways": {
